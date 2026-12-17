@@ -30,7 +30,10 @@ MUTED = "#5B7285"
 PALETTE = [BLUE, NAVY, CYAN, GOLD, "#2E9E8F", "#8A5A2B", "#C0504D", "#7A8B99"]
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "data" / "processed"
+# The repository keeps the exported tables in Data/; the pipeline writes them to
+# data/processed/. Both layouts are accepted, so the app runs from either.
+_CANDIDATES = [ROOT / "Data", ROOT / "data" / "processed"]
+DATA = next((p for p in _CANDIDATES if p.is_dir()), _CANDIDATES[-1])
 ASSETS = Path(__file__).resolve().parent / "assets"
 
 st.set_page_config(page_title="B.Laban Analytics · DA.HEMA", page_icon="📊",
