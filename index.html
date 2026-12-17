@@ -25,7 +25,8 @@
     padding:22px 18px 26px;position:sticky;top:0;height:100vh;overflow-y:auto}
   /* The B.Laban logo is blue on white, so it sits on a small white card in both
      places it appears: the sidebar lockup and the mark beside the page title. */
-  .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+  .logo{display:flex;flex-direction:column;align-items:flex-start;gap:10px;
+    text-decoration:none;color:var(--text)}
   .logobadge{flex:none;background:#fff;border-radius:8px;padding:4px;
     display:flex;align-items:center;justify-content:center;
     box-shadow:0 3px 12px rgba(0,0,0,.34)}
@@ -33,7 +34,8 @@
   .logobadge.lg{width:52px;height:52px}
   .logobadge.sm{width:28px;height:28px;border-radius:5px;padding:2px;
     box-shadow:0 1px 4px rgba(0,0,0,.30)}
-  .lockup{display:flex;flex-direction:column;justify-content:center;line-height:1}
+  .lockup{display:flex;flex-direction:column;justify-content:center;line-height:1;
+    padding-left:2px}
   .lockup b{font-size:17px;font-weight:600;letter-spacing:.06em;color:#fff;line-height:1.1}
   .lockup span{margin-top:5px;font-size:10px;font-weight:700;letter-spacing:.22em;
     color:var(--cyan);text-transform:uppercase;line-height:1}
