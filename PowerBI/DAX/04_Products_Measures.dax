@@ -1,0 +1,59 @@
+/* ============================================================================
+   04 Products Measures
+   B.Laban Business Intelligence & Data Analytics — DAX measure library
+   Prepared by DA.HEMA
+
+   Conventions used across every measure:
+   * Revenue means completed orders only: 'Fact Sales'[Is Revenue Line] = 1.
+   * Every division uses DIVIDE() so a zero denominator returns blank, not an error.
+   * Time intelligence assumes 'Dim Date'[Date] is marked as the date table and is
+     continuous from 2025-01-01 to 2025-12-31.
+   * No measure references a column that does not exist in the model.
+   ========================================================================== */
+
+// This product's share of Net Sales across all products.
+// Unit: %. Removes the product filter but keeps date, branch and channel filters.
+// Table: 'Dim Product'  |  Format string: 0.00%
+MEASURE Product Contribution % =
+    DIVIDE( [Net Sales], CALCULATE( [Net Sales], REMOVEFILTERS( 'Dim Product' ) ) )
+
+// Revenue rank of the product among all products (1 = highest).
+// Unit: rank. Dense ranking, so ties share a rank.
+// Table: 'Dim Product'  |  Format string: #,##0
+MEASURE Product Ranking =
+    RANKX( ALL( 'Dim Product'[Product Name] ), [Net Sales], , DESC, DENSE )
+
+// Name of the highest-revenue product in the current filter context.
+// Unit: text. Returns text, so it belongs in a card, not a chart.
+// Table: 'Dim Product'  |  Format string: 
+MEASURE Top Product =
+    VAR TopRow =
+        TOPN( 1, ALL( 'Dim Product'[Product Name] ), [Net Sales], DESC )
+    RETURN CONCATENATEX( TopRow, 'Dim Product'[Product Name], " / " )
+
+// Name of the lowest-revenue product in the current filter context.
+// Unit: text. Text measure.
+// Table: 'Dim Product'  |  Format string: 
+MEASURE Bottom Product =
+    VAR BottomRow =
+        TOPN( 1, ALL( 'Dim Product'[Product Name] ), [Net Sales], ASC )
+    RETURN CONCATENATEX( BottomRow, 'Dim Product'[Product Name], " / " )
+
+// Distinct products with at least one completed sale.
+// Unit: products. All 40 products sell in the year.
+// Table: 'Dim Product'  |  Format string: #,##0
+MEASURE Products Sold =
+    CALCULATE( DISTINCTCOUNT( 'Fact Sales'[Product ID] ), 'Fact Sales'[Is Revenue Line] = 1 )
+
+// Share of Net Sales earned by the ten strongest products.
+// Unit: %. Measures concentration risk in the assortment.
+// Table: 'Dim Product'  |  Format string: 0.00%
+MEASURE Top 10 Products Share % =
+    VAR Top10 = TOPN( 10, ALL( 'Dim Product'[Product Name] ), [Net Sales], DESC )
+    RETURN DIVIDE( CALCULATE( [Net Sales], KEEPFILTERS( Top10 ) ), CALCULATE( [Net Sales], ALL( 'Dim Product' ) ) )
+
+// Gross margin of the product in the current context.
+// Unit: %. Because unit cost is constant per product, this moves only with the selling price.
+// Table: 'Dim Product'  |  Format string: 0.00%
+MEASURE Product Margin % =
+    DIVIDE( [Gross Profit], [Net Sales] )

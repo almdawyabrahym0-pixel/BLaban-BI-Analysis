@@ -1,0 +1,31 @@
+branch_id,branch_name,governorate,city,area,region,demand_index,demand_band,branch_label
+BR001,Cairo Downtown,Cairo,Cairo,Downtown,Cairo,1.25,High,BR001 Cairo Downtown
+BR002,Nasr City,Cairo,Cairo,Nasr City,Cairo,1.3,High,BR002 Nasr City
+BR003,Heliopolis,Cairo,Cairo,Heliopolis,Cairo,1.22,High,BR003 Heliopolis
+BR004,Maadi,Cairo,Cairo,Maadi,Cairo,1.15,Medium,BR004 Maadi
+BR005,Mokattam,Cairo,Cairo,Mokattam,Cairo,1.0,Low,BR005 Mokattam
+BR006,New Cairo,Cairo,Cairo,New Cairo,Cairo,1.28,High,BR006 New Cairo
+BR007,6th October,Giza,Giza,6th October,Giza,1.18,Medium,BR007 6th October
+BR008,Faisal,Giza,Giza,Faisal,Giza,1.12,Medium,BR008 Faisal
+BR009,Dokki,Giza,Giza,Dokki,Giza,1.2,Medium,BR009 Dokki
+BR010,Mohandessin,Giza,Giza,Mohandessin,Giza,1.22,High,BR010 Mohandessin
+BR011,Alexandria Downtown,Alexandria,Alexandria,Downtown,Alexandria,1.08,Medium,BR011 Alexandria Downtown
+BR012,Sidi Gaber,Alexandria,Alexandria,Sidi Gaber,Alexandria,1.14,Medium,BR012 Sidi Gaber
+BR013,Miami Alexandria,Alexandria,Alexandria,Miami,Alexandria,1.12,Medium,BR013 Miami Alexandria
+BR014,Mansoura,Dakahlia,Mansoura,Mansoura,Delta,1.0,Low,BR014 Mansoura
+BR015,Tanta,Gharbia,Tanta,Tanta,Delta,0.98,Low,BR015 Tanta
+BR016,Zagazig,Sharqia,Zagazig,Zagazig,Delta,0.96,Low,BR016 Zagazig
+BR017,Ismailia,Ismailia,Ismailia,Ismailia,Canal,0.92,Low,BR017 Ismailia
+BR018,Port Said,Port Said,Port Said,Port Said,Canal,0.95,Low,BR018 Port Said
+BR019,Suez,Suez,Suez,Suez,Canal,0.9,Low,BR019 Suez
+BR020,Assiut,Assiut,Assiut,Assiut,Upper Egypt,0.88,Low,BR020 Assiut
+BR021,Sohag,Sohag,Sohag,Sohag,Upper Egypt,0.86,Low,BR021 Sohag
+BR022,Qena,Qena,Qena,Qena,Upper Egypt,0.82,Low,BR022 Qena
+BR023,Luxor,Luxor,Luxor,Luxor,Upper Egypt,0.84,Low,BR023 Luxor
+BR024,Aswan,Aswan,Aswan,Aswan,Upper Egypt,0.8,Low,BR024 Aswan
+BR025,Beni Suef,Beni Suef,Beni Suef,Beni Suef,Upper Egypt,0.85,Low,BR025 Beni Suef
+BR026,Minya,Minya,Minya,Minya,Upper Egypt,0.84,Low,BR026 Minya
+BR027,Hurghada,Red Sea,Hurghada,Hurghada,Red Sea,1.1,Medium,BR027 Hurghada
+BR028,Sharm El Sheikh,South Sinai,Sharm El Sheikh,Sharm El Sheikh,Red Sea,1.08,Medium,BR028 Sharm El Sheikh
+BR029,Damanhour,Beheira,Damanhour,Damanhour,Delta,0.88,Low,BR029 Damanhour
+BR030,Kafr El Sheikh,Kafr El Sheikh,Kafr El Sheikh,Kafr El Sheikh,Delta,0.87,Low,BR030 Kafr El Sheikh

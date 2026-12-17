@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "BLabanAnalytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0f6f5b39-7f2e-4d4a-9b3f-1f3b2c1d9a01"
+  }
+}

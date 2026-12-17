@@ -1,0 +1,56 @@
+/* ============================================================================
+   05 Branches Measures
+   B.Laban Business Intelligence & Data Analytics — DAX measure library
+   Prepared by DA.HEMA
+
+   Conventions used across every measure:
+   * Revenue means completed orders only: 'Fact Sales'[Is Revenue Line] = 1.
+   * Every division uses DIVIDE() so a zero denominator returns blank, not an error.
+   * Time intelligence assumes 'Dim Date'[Date] is marked as the date table and is
+     continuous from 2025-01-01 to 2025-12-31.
+   * No measure references a column that does not exist in the model.
+   ========================================================================== */
+
+// Net Sales for the branch in the current filter context.
+// Unit: EGP. Named alias so the branch page reads naturally in slicers.
+// Table: 'Dim Branch'  |  Format string: #,##0
+MEASURE Branch Sales =
+    [Net Sales]
+
+// Gross Profit for the branch in the current filter context.
+// Unit: EGP. Alias of Gross Profit.
+// Table: 'Dim Branch'  |  Format string: #,##0
+MEASURE Branch Profit =
+    [Gross Profit]
+
+// Revenue rank of the branch among all 30 branches.
+// Unit: rank. Dense ranking.
+// Table: 'Dim Branch'  |  Format string: #,##0
+MEASURE Branch Ranking =
+    RANKX( ALL( 'Dim Branch'[Branch Name] ), [Net Sales], , DESC, DENSE )
+
+// Branch share of total Net Sales.
+// Unit: %. Removes only the branch filter.
+// Table: 'Dim Branch'  |  Format string: 0.00%
+MEASURE Branch Share % =
+    DIVIDE( [Net Sales], CALCULATE( [Net Sales], REMOVEFILTERS( 'Dim Branch' ) ) )
+
+// Net Sales per distinct buying customer at the branch.
+// Unit: EGP. Uses buying customers, not the whole customer dimension.
+// Table: 'Dim Branch'  |  Format string: #,##0.00
+MEASURE Branch Revenue per Customer =
+    DIVIDE( [Net Sales], CALCULATE( DISTINCTCOUNT( 'Fact Sales'[Customer ID] ), 'Fact Sales'[Is Revenue Line] = 1 ) )
+
+// How many branches trade above the median branch.
+// Unit: branches. A quick read on how evenly revenue is spread.
+// Table: 'Dim Branch'  |  Format string: #,##0
+MEASURE Branches Above Median Sales =
+    VAR MedianSales = MEDIANX( ALL( 'Dim Branch'[Branch Name] ), [Net Sales] )
+    RETURN COUNTROWS( FILTER( ALL( 'Dim Branch'[Branch Name] ), [Net Sales] > MedianSales ) )
+
+// Gap in margin points between the best and worst branch.
+// Unit: pp. A small spread means margin is driven by product mix, not by branch efficiency.
+// Table: 'Dim Branch'  |  Format string: 0.00
+MEASURE Branch Margin Spread (pp) =
+    VAR AllMargins = ADDCOLUMNS( ALL( 'Dim Branch'[Branch Name] ), "M", [Gross Margin %] )
+    RETURN ( MAXX( AllMargins, [M] ) - MINX( AllMargins, [M] ) ) * 100

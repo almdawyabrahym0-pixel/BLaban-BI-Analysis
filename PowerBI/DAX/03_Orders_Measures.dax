@@ -1,0 +1,60 @@
+/* ============================================================================
+   03 Orders Measures
+   B.Laban Business Intelligence & Data Analytics — DAX measure library
+   Prepared by DA.HEMA
+
+   Conventions used across every measure:
+   * Revenue means completed orders only: 'Fact Sales'[Is Revenue Line] = 1.
+   * Every division uses DIVIDE() so a zero denominator returns blank, not an error.
+   * Time intelligence assumes 'Dim Date'[Date] is marked as the date table and is
+     continuous from 2025-01-01 to 2025-12-31.
+   * No measure references a column that does not exist in the model.
+   ========================================================================== */
+
+// Distinct orders on any status, including cancelled and refunded.
+// Unit: orders. The denominator for cancellation and refund rates.
+// Table: 'Fact Sales'  |  Format string: #,##0
+MEASURE Total Orders =
+    DISTINCTCOUNT( 'Fact Sales'[Order ID] )
+
+// Orders whose every line is Completed.
+// Unit: orders. 2,489 orders carry mixed line statuses; the order is completed only when all its lines are completed.
+// Table: 'Fact Sales'  |  Format string: #,##0
+MEASURE Completed Orders =
+    CALCULATE( DISTINCTCOUNT( 'Fact Sales'[Order ID] ), 'Fact Sales'[Is Revenue Line] = 1 )
+
+// Orders cancelled at order level.
+// Unit: orders. Derived from the line statuses.
+// Table: 'Fact Sales'  |  Format string: #,##0
+MEASURE Cancelled Orders =
+    CALCULATE( DISTINCTCOUNT( 'Fact Sales'[Order ID] ), 'Fact Sales'[Order Status Final] = "Cancelled" )
+
+// Orders refunded at order level.
+// Unit: orders. Derived from the line statuses.
+// Table: 'Fact Sales'  |  Format string: #,##0
+MEASURE Refunded Orders =
+    CALCULATE( DISTINCTCOUNT( 'Fact Sales'[Order ID] ), 'Fact Sales'[Order Status Final] = "Refunded" )
+
+// Share of orders that never became revenue.
+// Unit: %. Cancelled plus refunded over all orders.
+// Table: 'Fact Sales'  |  Format string: 0.00%
+MEASURE Cancellation Rate % =
+    DIVIDE( [Cancelled Orders] + [Refunded Orders], [Total Orders] )
+
+// Net Sales per completed order.
+// Unit: EGP. Sensitive to the completed-only rule; using all orders would understate it.
+// Table: 'Fact Sales'  |  Format string: #,##0.00
+MEASURE Average Order Value =
+    DIVIDE( [Net Sales], [Completed Orders] )
+
+// Total product units sold on completed orders.
+// Unit: units. Quantity is per line, from 1 to 4 in this dataset.
+// Table: 'Fact Sales'  |  Format string: #,##0
+MEASURE Units Sold =
+    CALCULATE( SUM( 'Fact Sales'[Quantity] ), 'Fact Sales'[Is Revenue Line] = 1 )
+
+// Units per completed order.
+// Unit: units/order. Order level.
+// Table: 'Fact Sales'  |  Format string: 0.00
+MEASURE Average Units per Order =
+    DIVIDE( [Units Sold], [Completed Orders] )

@@ -1,0 +1,10 @@
+# Power BI Desktop / PBIP local files (not for source control)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json
+**/.pbi/editorSettings.json
+*.pbix
+*.pbids
+*.~*
+.recovery/
+*.tmp

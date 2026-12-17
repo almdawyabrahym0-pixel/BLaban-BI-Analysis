@@ -1,0 +1,6 @@
+channel_id,channel_name,base_share,channel_group
+CH001,Walk-in,0.42,On-Premise
+CH002,Delivery,0.28,Off-Premise
+CH003,Pickup,0.12,On-Premise
+CH004,Website/App,0.1,Off-Premise
+CH005,Call Center,0.08,Off-Premise

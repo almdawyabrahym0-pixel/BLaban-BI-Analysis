@@ -1,0 +1,9 @@
+user_email,role,access_value,access_scope
+alex@blaban-demo.local,Regional Manager,Alexandria,Region
+assiut@blaban-demo.local,Regional Manager,Upper Egypt,Region
+cairo@blaban-demo.local,Regional Manager,Cairo,Region
+giza@blaban-demo.local,Regional Manager,Giza,Region
+hq@blaban-demo.local,HQ,ALL,All Branches
+manager.br001@blaban-demo.local,Branch Manager,BR001,Branch
+manager.br010@blaban-demo.local,Branch Manager,BR010,Branch
+manager.br020@blaban-demo.local,Branch Manager,BR020,Branch

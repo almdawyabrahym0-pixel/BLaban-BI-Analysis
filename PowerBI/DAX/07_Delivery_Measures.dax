@@ -1,0 +1,72 @@
+/* ============================================================================
+   07 Delivery Measures
+   B.Laban Business Intelligence & Data Analytics — DAX measure library
+   Prepared by DA.HEMA
+
+   Conventions used across every measure:
+   * Revenue means completed orders only: 'Fact Sales'[Is Revenue Line] = 1.
+   * Every division uses DIVIDE() so a zero denominator returns blank, not an error.
+   * Time intelligence assumes 'Dim Date'[Date] is marked as the date table and is
+     continuous from 2025-01-01 to 2025-12-31.
+   * No measure references a column that does not exist in the model.
+   ========================================================================== */
+
+// Delivery orders in the period.
+// Unit: orders. One row per delivery order; 45.6% of all orders need a delivery.
+// Table: 'Fact Delivery'  |  Format string: #,##0
+MEASURE Total Deliveries =
+    COUNTROWS( 'Fact Delivery' )
+
+// Deliveries whose status is Delivered (not Late, Failed or Cancelled).
+// Unit: orders. Status-based on-time, the operational definition.
+// Table: 'Fact Delivery'  |  Format string: #,##0
+MEASURE On-Time Deliveries =
+    CALCULATE( COUNTROWS( 'Fact Delivery' ), 'Fact Delivery'[Is On Time Status] = 1 )
+
+// Delivered as a share of all deliveries that were actually attempted.
+// Unit: %. Cancelled deliveries are excluded from the denominator; including them lowers the rate to 87.75%.
+// Table: 'Fact Delivery'  |  Format string: 0.00%
+MEASURE On-Time Delivery Rate =
+    DIVIDE( [On-Time Deliveries], CALCULATE( COUNTROWS( 'Fact Delivery' ), 'Fact Delivery'[Delivery Status] <> "Cancelled" ) )
+
+// Deliveries that arrived late.
+// Unit: orders. Status = Late.
+// Table: 'Fact Delivery'  |  Format string: #,##0
+MEASURE Late Deliveries =
+    CALCULATE( COUNTROWS( 'Fact Delivery' ), 'Fact Delivery'[Delivery Status] = "Late" )
+
+// Deliveries that failed outright.
+// Unit: orders. Status = Failed.
+// Table: 'Fact Delivery'  |  Format string: #,##0
+MEASURE Failed Deliveries =
+    CALCULATE( COUNTROWS( 'Fact Delivery' ), 'Fact Delivery'[Delivery Status] = "Failed" )
+
+// Mean minutes from order to door (prep + transit).
+// Unit: minutes. Only meaningful on the delivery fact; Fact Sales holds 0 for walk-in and pickup.
+// Table: 'Fact Delivery'  |  Format string: #,##0.0
+MEASURE Average Delivery Time =
+    AVERAGE( 'Fact Delivery'[Total Delivery Min] )
+
+// Mean kitchen minutes before handover.
+// Unit: minutes. Delivery fact only.
+// Table: 'Fact Delivery'  |  Format string: #,##0.0
+MEASURE Average Prep Time =
+    AVERAGE( 'Fact Delivery'[Prep Time Min] )
+
+// Mean minutes in transit, excluding kitchen time.
+// Unit: minutes. Delivery fact only.
+// Table: 'Fact Delivery'  |  Format string: #,##0.0
+MEASURE Average Transit Time =
+    AVERAGE( 'Fact Delivery'[Delivery Time Min] )
+
+// Share of deliveries completed inside a 45-minute target.
+// Unit: %. 45 minutes is an assumed internal target, not a published promise; it is the median of this dataset.
+// Table: 'Fact Delivery'  |  Format string: 0.00%
+MEASURE Within 45-Minute SLA % =
+    AVERAGEX( 'Fact Delivery', 'Fact Delivery'[Is Within SLA] )
+
+// Mean customer rating on delivery orders.
+// Unit: stars (1-5). The delivery fact's own rating, which differs from the sales fact's copy on 16,580 orders.
+// Table: 'Fact Delivery'  |  Format string: 0.00
+MEASURE Average Delivery Rating =
+    AVERAGE( 'Fact Delivery'[Customer Rating] )

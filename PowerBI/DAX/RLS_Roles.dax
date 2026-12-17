@@ -1,0 +1,40 @@
+/* ============================================================================
+   RLS_Roles.dax — row-level security expressions for the three report roles
+   Manage in Power BI Desktop: Modeling > Manage roles. Paste each expression
+   into the Dim Branch filter for that role.
+
+   The mapping table RLS User Access holds one row per user:
+     HQ                -> Access Scope = 'All Branches'
+     Regional Manager  -> Access Scope = 'Region',  Access Value = 'Cairo'
+     Branch Manager    -> Access Scope = 'Branch',  Access Value = 'BR001'
+   ========================================================================== */
+
+-- Role: HQ  (sees every branch)
+TRUE()
+
+-- Role: Regional Manager  (sees their region only)
+VAR UserEmail = USERPRINCIPALNAME()
+VAR UserRegion =
+    CALCULATE(
+        SELECTEDVALUE( 'RLS User Access'[Access Value] ),
+        'RLS User Access'[User Email] = UserEmail,
+        'RLS User Access'[Access Scope] = "Region"
+    )
+RETURN
+    'Dim Branch'[Region] = UserRegion
+
+-- Role: Branch Manager  (sees their branch only)
+VAR UserEmail = USERPRINCIPALNAME()
+VAR UserBranch =
+    CALCULATE(
+        SELECTEDVALUE( 'RLS User Access'[Access Value] ),
+        'RLS User Access'[User Email] = UserEmail,
+        'RLS User Access'[Access Scope] = "Branch"
+    )
+RETURN
+    'Dim Branch'[Branch ID] = UserBranch
+
+-- Test identities to use with "View as role" in Power BI Desktop:
+--   hq@blaban-demo.local     -> all 30 branches
+--   cairo@blaban-demo.local  -> the 6 Cairo branches
+--   br001@blaban-demo.local  -> BR001 only

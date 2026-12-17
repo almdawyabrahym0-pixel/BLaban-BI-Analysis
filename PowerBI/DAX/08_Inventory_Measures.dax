@@ -1,0 +1,54 @@
+/* ============================================================================
+   08 Inventory Measures
+   B.Laban Business Intelligence & Data Analytics — DAX measure library
+   Prepared by DA.HEMA
+
+   Conventions used across every measure:
+   * Revenue means completed orders only: 'Fact Sales'[Is Revenue Line] = 1.
+   * Every division uses DIVIDE() so a zero denominator returns blank, not an error.
+   * Time intelligence assumes 'Dim Date'[Date] is marked as the date table and is
+     continuous from 2025-01-01 to 2025-12-31.
+   * No measure references a column that does not exist in the model.
+   ========================================================================== */
+
+// Closing stock units across the visible branches and products.
+// Unit: units. Month-end snapshot, not a running balance.
+// Table: 'Fact Inventory'  |  Format string: #,##0
+MEASURE Total Stock =
+    SUM( 'Fact Inventory'[Closing Stock] )
+
+// Closing stock valued at dimension unit cost.
+// Unit: EGP. Cost basis, not retail value.
+// Table: 'Fact Inventory'  |  Format string: #,##0
+MEASURE Stock Value =
+    SUM( 'Fact Inventory'[Closing Stock Value] )
+
+// Branch-product-months below 50 units at month end.
+// Unit: snapshots. 50 units is an assumed reorder point; 30 units is treated as critical.
+// Table: 'Fact Inventory'  |  Format string: #,##0
+MEASURE Low Stock Items =
+    CALCULATE( COUNTROWS( 'Fact Inventory' ), 'Fact Inventory'[Is Low Stock] = 1 )
+
+// Share of stock snapshots that are low.
+// Unit: %. Low stock rows over all snapshots.
+// Table: 'Fact Inventory'  |  Format string: 0.00%
+MEASURE Inventory Risk % =
+    DIVIDE( [Low Stock Items], COUNTROWS( 'Fact Inventory' ) )
+
+// Waste as a share of everything available to sell.
+// Unit: %. Available = opening stock + received.
+// Table: 'Fact Inventory'  |  Format string: 0.00%
+MEASURE Waste Rate % =
+    DIVIDE( SUM( 'Fact Inventory'[Waste Qty] ), SUM( 'Fact Inventory'[Available Qty] ) )
+
+// Units sold per unit left in stock in the period.
+// Unit: ratio. Below 1 means more is held than sold.
+// Table: 'Fact Inventory'  |  Format string: 0.00
+MEASURE Stock Turnover =
+    DIVIDE( SUM( 'Fact Inventory'[Sold Qty] ), SUM( 'Fact Inventory'[Closing Stock] ) )
+
+// How many months the current closing stock would last at the period's selling rate.
+// Unit: months. A planning estimate; the inventory snapshot is not reconciled to sales quantities.
+// Table: 'Fact Inventory'  |  Format string: 0.0
+MEASURE Months of Stock Cover =
+    DIVIDE( SUM( 'Fact Inventory'[Closing Stock] ), DIVIDE( SUM( 'Fact Inventory'[Sold Qty] ), DISTINCTCOUNT( 'Fact Inventory'[Snapshot Month] ) ) )

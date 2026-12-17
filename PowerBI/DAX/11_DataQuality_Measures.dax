@@ -1,0 +1,30 @@
+/* ============================================================================
+   11 DataQuality Measures
+   B.Laban Business Intelligence & Data Analytics — DAX measure library
+   Prepared by DA.HEMA
+
+   Conventions used across every measure:
+   * Revenue means completed orders only: 'Fact Sales'[Is Revenue Line] = 1.
+   * Every division uses DIVIDE() so a zero denominator returns blank, not an error.
+   * Time intelligence assumes 'Dim Date'[Date] is marked as the date table and is
+     continuous from 2025-01-01 to 2025-12-31.
+   * No measure references a column that does not exist in the model.
+   ========================================================================== */
+
+// Value on cancelled and refunded lines that is deliberately kept out of revenue.
+// Unit: EGP. 992,428 EGP, 9.55% of the value on all lines. Shown once on the executive page as a quality note.
+// Table: 'Fact Sales'  |  Format string: #,##0
+MEASURE Excluded Revenue (Cancelled + Refunded) =
+    SUM( 'Fact Sales'[Net Sales] ) - [Net Sales]
+
+// Number of documented source-data warnings handled by an explicit rule.
+// Unit: warnings. Constant measure for the documentation footer; see DATA_QUALITY_REPORT.md.
+// Table: 'Fact Sales'  |  Format string: #,##0
+MEASURE Data Quality Warnings =
+    11
+
+// Sales lines transacted at a price different from the product's list price.
+// Unit: lines. 4,457 lines across 7 products; revenue uses the transacted price.
+// Table: 'Fact Sales'  |  Format string: #,##0
+MEASURE Price Drift Lines =
+    CALCULATE( COUNTROWS( 'Fact Sales' ), 'Fact Sales'[Price Source] = "Revised Price" )

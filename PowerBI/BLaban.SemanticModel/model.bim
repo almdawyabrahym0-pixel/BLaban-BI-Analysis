@@ -1,0 +1,3136 @@
+{
+  "name": "BLabanAnalytics",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "discourageImplicitMeasures": false,
+    "expressions": [
+      {
+        "name": "CsvRoot",
+        "kind": "m",
+        "description": "Folder holding the pipeline output. Change this single value if the project is moved.",
+        "expression": [
+          "\"D:\\DA.HEMA\\Data\\MY-Work\\BLaban_Project_v8\\BLABAN_DAHEMA_ANALYTICS\\data\\processed\""
+        ],
+        "annotations": [
+          {
+            "name": "PBI_Annotation",
+            "value": "Data folder parameter"
+          }
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "name": "Dim Date",
+        "description": "Calendar dimension, 2025-01-01 to 2025-12-31. Marked as the date table.",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "string",
+            "sourceColumn": "date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Quarter Label",
+            "dataType": "string",
+            "sourceColumn": "quarter_label",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month Number",
+            "dataType": "int64",
+            "sourceColumn": "month_number",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Month Name",
+            "dataType": "string",
+            "sourceColumn": "month_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Day Name",
+            "dataType": "string",
+            "sourceColumn": "day_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Season",
+            "dataType": "string",
+            "sourceColumn": "season",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Date Key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "summarizeBy": "sum",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "Month Start",
+            "dataType": "string",
+            "sourceColumn": "month_start",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month Start Key",
+            "dataType": "int64",
+            "sourceColumn": "month_start_key",
+            "summarizeBy": "sum",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "Year Month",
+            "dataType": "string",
+            "sourceColumn": "year_month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month Short",
+            "dataType": "string",
+            "sourceColumn": "month_short",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Day Of Week",
+            "dataType": "int64",
+            "sourceColumn": "day_of_week",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Day Of Month",
+            "dataType": "int64",
+            "sourceColumn": "day_of_month",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Week Of Year",
+            "dataType": "int64",
+            "sourceColumn": "week_of_year",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Is Weekend Source",
+            "dataType": "int64",
+            "sourceColumn": "is_weekend_source",
+            "summarizeBy": "sum",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "Is Weekend EG",
+            "dataType": "int64",
+            "sourceColumn": "is_weekend_eg",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim Date",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvRoot & \"\\dim_date.csv\"), [Delimiter = \",\", Columns = 16, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {",
+                "            {\"date\", type text},",
+                "            {\"quarter_label\", type text},",
+                "            {\"month_number\", Int64.Type},",
+                "            {\"month_name\", type text},",
+                "            {\"day_name\", type text},",
+                "            {\"season\", type text},",
+                "            {\"date_key\", Int64.Type},",
+                "            {\"month_start\", type text},",
+                "            {\"month_start_key\", Int64.Type},",
+                "            {\"year_month\", type text},",
+                "            {\"month_short\", type text},",
+                "            {\"day_of_week\", Int64.Type},",
+                "            {\"day_of_month\", Int64.Type},",
+                "            {\"week_of_year\", Int64.Type},",
+                "            {\"is_weekend_source\", Int64.Type},",
+                "            {\"is_weekend_eg\", Int64.Type}",
+                "    })",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Calendar Hierarchy",
+            "levels": [
+              {
+                "name": "Quarter",
+                "ordinal": 0,
+                "column": "Quarter Label"
+              },
+              {
+                "name": "Month",
+                "ordinal": 1,
+                "column": "Month Name"
+              },
+              {
+                "name": "Date",
+                "ordinal": 2,
+                "column": "Date"
+              }
+            ]
+          }
+        ],
+        "dataCategory": "Time"
+      },
+      {
+        "name": "Dim Product",
+        "description": "40 products across 6 categories with list price and unit cost.",
+        "columns": [
+          {
+            "name": "Product ID",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Product Name",
+            "dataType": "string",
+            "sourceColumn": "product_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "sourceColumn": "category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Subcategory",
+            "dataType": "string",
+            "sourceColumn": "subcategory",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Unit Price",
+            "dataType": "double",
+            "sourceColumn": "unit_price",
+            "summarizeBy": "sum",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Unit Cost",
+            "dataType": "double",
+            "sourceColumn": "unit_cost",
+            "summarizeBy": "sum",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Unit Margin",
+            "dataType": "double",
+            "sourceColumn": "unit_margin",
+            "summarizeBy": "sum",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Margin %",
+            "dataType": "double",
+            "sourceColumn": "margin_pct",
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Price Band",
+            "dataType": "string",
+            "sourceColumn": "price_band",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Category Sort",
+            "dataType": "int64",
+            "sourceColumn": "category_sort",
+            "summarizeBy": "sum",
+            "formatString": "#,0",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim Product",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvRoot & \"\\dim_product.csv\"), [Delimiter = \",\", Columns = 10, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {",
+                "            {\"product_id\", type text},",
+                "            {\"product_name\", type text},",
+                "            {\"category\", type text},",
+                "            {\"subcategory\", type text},",
+                "            {\"unit_price\", type number},",
+                "            {\"unit_cost\", type number},",
+                "            {\"unit_margin\", type number},",
+                "            {\"margin_pct\", type number},",
+                "            {\"price_band\", type text},",
+                "            {\"category_sort\", Int64.Type}",
+                "    })",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Product Contribution %",
+            "expression": [
+              "DIVIDE( [Net Sales], CALCULATE( [Net Sales], REMOVEFILTERS( 'Dim Product' ) ) )"
+            ],
+            "formatString": "0.00%",
+            "displayFolder": "04 Products",
+            "description": "This product's share of Net Sales across all products."
+          },
+          {
+            "name": "Product Ranking",
+            "expression": [
+              "RANKX( ALL( 'Dim Product'[Product Name] ), [Net Sales], , DESC, DENSE )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "04 Products",
+            "description": "Revenue rank of the product among all products (1 = highest)."
+          },
+          {
+            "name": "Top Product",
+            "expression": [
+              "VAR TopRow =",
+              "    TOPN( 1, ALL( 'Dim Product'[Product Name] ), [Net Sales], DESC )",
+              "RETURN CONCATENATEX( TopRow, 'Dim Product'[Product Name], \" / \" )"
+            ],
+            "formatString": "",
+            "displayFolder": "04 Products",
+            "description": "Name of the highest-revenue product in the current filter context."
+          },
+          {
+            "name": "Bottom Product",
+            "expression": [
+              "VAR BottomRow =",
+              "    TOPN( 1, ALL( 'Dim Product'[Product Name] ), [Net Sales], ASC )",
+              "RETURN CONCATENATEX( BottomRow, 'Dim Product'[Product Name], \" / \" )"
+            ],
+            "formatString": "",
+            "displayFolder": "04 Products",
+            "description": "Name of the lowest-revenue product in the current filter context."
+          },
+          {
+            "name": "Products Sold",
+            "expression": [
+              "CALCULATE( DISTINCTCOUNT( 'Fact Sales'[Product ID] ), 'Fact Sales'[Is Revenue Line] = 1 )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "04 Products",
+            "description": "Distinct products with at least one completed sale."
+          },
+          {
+            "name": "Top 10 Products Share %",
+            "expression": [
+              "VAR Top10 = TOPN( 10, ALL( 'Dim Product'[Product Name] ), [Net Sales], DESC )",
+              "RETURN DIVIDE( CALCULATE( [Net Sales], KEEPFILTERS( Top10 ) ), CALCULATE( [Net Sales], ALL( 'Dim Product' ) ) )"
+            ],
+            "formatString": "0.00%",
+            "displayFolder": "04 Products",
+            "description": "Share of Net Sales earned by the ten strongest products."
+          },
+          {
+            "name": "Product Margin %",
+            "expression": [
+              "DIVIDE( [Gross Profit], [Net Sales] )"
+            ],
+            "formatString": "0.00%",
+            "displayFolder": "04 Products",
+            "description": "Gross margin of the product in the current context."
+          },
+          {
+            "name": "Card Products Sold",
+            "expression": [
+              "VAR v = [Products Sold]",
+              "RETURN",
+              "    \"🏷️ \"",
+              "        & IF ( ABS ( v ) >= 1000000, FORMAT ( v / 1000000, \"#,##0.##\" ) & \"M\",",
+              "            IF ( ABS ( v ) >= 1000, FORMAT ( v / 1000, \"#,##0.#\" ) & \"K\",",
+              "                FORMAT ( v, \"#,##0.##\" ) ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: 🏷️ icon plus the formatted value of [Products Sold]."
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Product Hierarchy",
+            "levels": [
+              {
+                "name": "Category",
+                "ordinal": 0,
+                "column": "Category"
+              },
+              {
+                "name": "Subcategory",
+                "ordinal": 1,
+                "column": "Subcategory"
+              },
+              {
+                "name": "Product",
+                "ordinal": 2,
+                "column": "Product Name"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Dim Branch",
+        "description": "30 branches across 7 regions, with a demand index.",
+        "columns": [
+          {
+            "name": "Branch ID",
+            "dataType": "string",
+            "sourceColumn": "branch_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Branch Name",
+            "dataType": "string",
+            "sourceColumn": "branch_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Governorate",
+            "dataType": "string",
+            "sourceColumn": "governorate",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Area",
+            "dataType": "string",
+            "sourceColumn": "area",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Region",
+            "dataType": "string",
+            "sourceColumn": "region",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Demand Index",
+            "dataType": "double",
+            "sourceColumn": "demand_index",
+            "summarizeBy": "none",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Demand Band",
+            "dataType": "string",
+            "sourceColumn": "demand_band",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Branch Label",
+            "dataType": "string",
+            "sourceColumn": "branch_label",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim Branch",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvRoot & \"\\dim_branch.csv\"), [Delimiter = \",\", Columns = 9, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {",
+                "            {\"branch_id\", type text},",
+                "            {\"branch_name\", type text},",
+                "            {\"governorate\", type text},",
+                "            {\"city\", type text},",
+                "            {\"area\", type text},",
+                "            {\"region\", type text},",
+                "            {\"demand_index\", type number},",
+                "            {\"demand_band\", type text},",
+                "            {\"branch_label\", type text}",
+                "    })",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Branch Sales",
+            "expression": [
+              "[Net Sales]"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "05 Branches",
+            "description": "Net Sales for the branch in the current filter context."
+          },
+          {
+            "name": "Branch Profit",
+            "expression": [
+              "[Gross Profit]"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "05 Branches",
+            "description": "Gross Profit for the branch in the current filter context."
+          },
+          {
+            "name": "Branch Ranking",
+            "expression": [
+              "RANKX( ALL( 'Dim Branch'[Branch Name] ), [Net Sales], , DESC, DENSE )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "05 Branches",
+            "description": "Revenue rank of the branch among all 30 branches."
+          },
+          {
+            "name": "Branch Share %",
+            "expression": [
+              "DIVIDE( [Net Sales], CALCULATE( [Net Sales], REMOVEFILTERS( 'Dim Branch' ) ) )"
+            ],
+            "formatString": "0.00%",
+            "displayFolder": "05 Branches",
+            "description": "Branch share of total Net Sales."
+          },
+          {
+            "name": "Branch Revenue per Customer",
+            "expression": [
+              "DIVIDE( [Net Sales], CALCULATE( DISTINCTCOUNT( 'Fact Sales'[Customer ID] ), 'Fact Sales'[Is Revenue Line] = 1 ) )"
+            ],
+            "formatString": "#,##0.00",
+            "displayFolder": "05 Branches",
+            "description": "Net Sales per distinct buying customer at the branch."
+          },
+          {
+            "name": "Branches Above Median Sales",
+            "expression": [
+              "VAR MedianSales = MEDIANX( ALL( 'Dim Branch'[Branch Name] ), [Net Sales] )",
+              "RETURN COUNTROWS( FILTER( ALL( 'Dim Branch'[Branch Name] ), [Net Sales] > MedianSales ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "05 Branches",
+            "description": "How many branches trade above the median branch."
+          },
+          {
+            "name": "Branch Margin Spread (pp)",
+            "expression": [
+              "VAR AllMargins = ADDCOLUMNS( ALL( 'Dim Branch'[Branch Name] ), \"M\", [Gross Margin %] )",
+              "RETURN ( MAXX( AllMargins, [M] ) - MINX( AllMargins, [M] ) ) * 100"
+            ],
+            "formatString": "0.00",
+            "displayFolder": "05 Branches",
+            "description": "Gap in margin points between the best and worst branch."
+          },
+          {
+            "name": "Card Branch Margin Spread (pp)",
+            "expression": [
+              "VAR v = [Branch Margin Spread (pp)]",
+              "RETURN",
+              "    \"📐 \"",
+              "        & IF ( ABS ( v ) >= 1000000, FORMAT ( v / 1000000, \"#,##0.##\" ) & \"M\",",
+              "            IF ( ABS ( v ) >= 1000, FORMAT ( v / 1000, \"#,##0.#\" ) & \"K\",",
+              "                FORMAT ( v, \"#,##0.##\" ) ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: 📐 icon plus the formatted value of [Branch Margin Spread (pp)]."
+          },
+          {
+            "name": "Card Branch Profit",
+            "expression": [
+              "VAR v = [Branch Profit]",
+              "RETURN",
+              "    \"📈 \"",
+              "        & IF ( ABS ( v ) >= 1000000, FORMAT ( v / 1000000, \"#,##0.##\" ) & \"M\",",
+              "            IF ( ABS ( v ) >= 1000, FORMAT ( v / 1000, \"#,##0.#\" ) & \"K\",",
+              "                FORMAT ( v, \"#,##0.##\" ) ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: 📈 icon plus the formatted value of [Branch Profit]."
+          },
+          {
+            "name": "Card Branch Revenue per Customer",
+            "expression": [
+              "VAR v = [Branch Revenue per Customer]",
+              "RETURN",
+              "    \"👥 \"",
+              "        & IF ( ABS ( v ) >= 1000000, FORMAT ( v / 1000000, \"#,##0.##\" ) & \"M\",",
+              "            IF ( ABS ( v ) >= 1000, FORMAT ( v / 1000, \"#,##0.#\" ) & \"K\",",
+              "                FORMAT ( v, \"#,##0.##\" ) ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: 👥 icon plus the formatted value of [Branch Revenue per Customer]."
+          },
+          {
+            "name": "Card Branch Sales",
+            "expression": [
+              "VAR v = [Branch Sales]",
+              "RETURN",
+              "    \"💰 \"",
+              "        & IF ( ABS ( v ) >= 1000000, FORMAT ( v / 1000000, \"#,##0.##\" ) & \"M\",",
+              "            IF ( ABS ( v ) >= 1000, FORMAT ( v / 1000, \"#,##0.#\" ) & \"K\",",
+              "                FORMAT ( v, \"#,##0.##\" ) ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: 💰 icon plus the formatted value of [Branch Sales]."
+          },
+          {
+            "name": "Card Branches Above Median Sales",
+            "expression": [
+              "VAR v = [Branches Above Median Sales]",
+              "RETURN",
+              "    \"📌 \"",
+              "        & IF ( ABS ( v ) >= 1000000, FORMAT ( v / 1000000, \"#,##0.##\" ) & \"M\",",
+              "            IF ( ABS ( v ) >= 1000, FORMAT ( v / 1000, \"#,##0.#\" ) & \"K\",",
+              "                FORMAT ( v, \"#,##0.##\" ) ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: 📌 icon plus the formatted value of [Branches Above Median Sales]."
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Branch Hierarchy",
+            "levels": [
+              {
+                "name": "Region",
+                "ordinal": 0,
+                "column": "Region"
+              },
+              {
+                "name": "Governorate",
+                "ordinal": 1,
+                "column": "Governorate"
+              },
+              {
+                "name": "Branch",
+                "ordinal": 2,
+                "column": "Branch Name"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Dim Customer",
+        "description": "10,000 customers with segment, age group and acquisition channel.",
+        "columns": [
+          {
+            "name": "Customer ID",
+            "dataType": "string",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Age Group",
+            "dataType": "string",
+            "sourceColumn": "age_group",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Customer Segment",
+            "dataType": "string",
+            "sourceColumn": "customer_segment",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Acquisition Channel",
+            "dataType": "string",
+            "sourceColumn": "acquisition_channel",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Is Active",
+            "dataType": "int64",
+            "sourceColumn": "is_active",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim Customer",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvRoot & \"\\dim_customer.csv\"), [Delimiter = \",\", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {",
+                "            {\"customer_id\", type text},",
+                "            {\"age_group\", type text},",
+                "            {\"customer_segment\", type text},",
+                "            {\"city\", type text},",
+                "            {\"acquisition_channel\", type text},",
+                "            {\"is_active\", Int64.Type}",
+                "    })",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Customers",
+            "expression": [
+              "COUNTROWS( 'Dim Customer' )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "06 Customers",
+            "description": "Customers in the dimension, active or not."
+          },
+          {
+            "name": "Active Customers",
+            "expression": [
+              "CALCULATE( DISTINCTCOUNT( 'Fact Sales'[Customer ID] ), 'Fact Sales'[Is Revenue Line] = 1 )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "06 Customers",
+            "description": "Customers with at least one completed order."
+          },
+          {
+            "name": "Average Orders per Customer",
+            "expression": [
+              "DIVIDE( [Completed Orders], [Active Customers] )"
+            ],
+            "formatString": "0.00",
+            "displayFolder": "06 Customers",
+            "description": "Orders per buying customer."
+          },
+          {
+            "name": "Revenue per Customer",
+            "expression": [
+              "DIVIDE( [Net Sales], [Active Customers] )"
+            ],
+            "formatString": "#,##0.00",
+            "displayFolder": "06 Customers",
+            "description": "Average Net Sales per buying customer."
+          },
+          {
+            "name": "Repeat Customer %",
+            "expression": [
+              "VAR PerCustomer = ADDCOLUMNS( VALUES( 'Dim Customer'[Customer ID] ), \"O\", CALCULATE( DISTINCTCOUNT( 'Fact Sales'[Order ID] ), 'Fact Sales'[Is Revenue Line] = 1 ) )",
+              "VAR Repeat = COUNTROWS( FILTER( PerCustomer, [O] >= 2 ) )",
+              "RETURN DIVIDE( Repeat, COUNTROWS( PerCustomer ) )"
+            ],
+            "formatString": "0.00%",
+            "displayFolder": "06 Customers",
+            "description": "Share of buying customers with two or more completed orders."
+          },
+          {
+            "name": "One-Order Customer %",
+            "expression": [
+              "VAR PerCustomer = ADDCOLUMNS( VALUES( 'Dim Customer'[Customer ID] ), \"O\", CALCULATE( DISTINCTCOUNT( 'Fact Sales'[Order ID] ), 'Fact Sales'[Is Revenue Line] = 1 ) )",
+              "VAR Single = COUNTROWS( FILTER( PerCustomer, [O] = 1 ) )",
+              "RETURN DIVIDE( Single, COUNTROWS( PerCustomer ) )"
+            ],
+            "formatString": "0.00%",
+            "displayFolder": "06 Customers",
+            "description": "Share of buying customers with exactly one completed order."
+          },
+          {
+            "name": "Customers Buying",
+            "expression": [
+              "CALCULATE( DISTINCTCOUNT( 'Fact Sales'[Customer ID] ), 'Fact Sales'[Is Revenue Line] = 1 )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "06 Customers",
+            "description": "Distinct customers in the current filter context."
+          },
+          {
+            "name": "Card Active Customers",
+            "expression": [
+              "VAR v = [Active Customers]",
+              "RETURN",
+              "    \"✅ \"",
+              "        & IF ( ABS ( v ) >= 1000000, FORMAT ( v / 1000000, \"#,##0.##\" ) & \"M\",",
+              "            IF ( ABS ( v ) >= 1000, FORMAT ( v / 1000, \"#,##0.#\" ) & \"K\",",
+              "                FORMAT ( v, \"#,##0.##\" ) ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: ✅ icon plus the formatted value of [Active Customers]."
+          },
+          {
+            "name": "Card Average Orders per Customer",
+            "expression": [
+              "VAR v = [Average Orders per Customer]",
+              "RETURN",
+              "    \"🔁 \"",
+              "        & IF ( ABS ( v ) >= 1000000, FORMAT ( v / 1000000, \"#,##0.##\" ) & \"M\",",
+              "            IF ( ABS ( v ) >= 1000, FORMAT ( v / 1000, \"#,##0.#\" ) & \"K\",",
+              "                FORMAT ( v, \"#,##0.##\" ) ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: 🔁 icon plus the formatted value of [Average Orders per Customer]."
+          },
+          {
+            "name": "Card Total Customers",
+            "expression": [
+              "VAR v = [Total Customers]",
+              "RETURN",
+              "    \"👥 \"",
+              "        & IF ( ABS ( v ) >= 1000000, FORMAT ( v / 1000000, \"#,##0.##\" ) & \"M\",",
+              "            IF ( ABS ( v ) >= 1000, FORMAT ( v / 1000, \"#,##0.#\" ) & \"K\",",
+              "                FORMAT ( v, \"#,##0.##\" ) ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: 👥 icon plus the formatted value of [Total Customers]."
+          }
+        ]
+      },
+      {
+        "name": "Dim Channel",
+        "description": "5 order channels with their channel group.",
+        "columns": [
+          {
+            "name": "Channel ID",
+            "dataType": "string",
+            "sourceColumn": "channel_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Channel Name",
+            "dataType": "string",
+            "sourceColumn": "channel_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Base Share",
+            "dataType": "double",
+            "sourceColumn": "base_share",
+            "summarizeBy": "none",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Channel Group",
+            "dataType": "string",
+            "sourceColumn": "channel_group",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim Channel",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvRoot & \"\\dim_channel.csv\"), [Delimiter = \",\", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {",
+                "            {\"channel_id\", type text},",
+                "            {\"channel_name\", type text},",
+                "            {\"base_share\", type number},",
+                "            {\"channel_group\", type text}",
+                "    })",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Dim Payment",
+        "description": "4 payment methods with cash/digital grouping.",
+        "columns": [
+          {
+            "name": "Payment ID",
+            "dataType": "string",
+            "sourceColumn": "payment_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Payment Method",
+            "dataType": "string",
+            "sourceColumn": "payment_method",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Payment Group",
+            "dataType": "string",
+            "sourceColumn": "payment_group",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim Payment",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvRoot & \"\\dim_payment.csv\"), [Delimiter = \",\", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {",
+                "            {\"payment_id\", type text},",
+                "            {\"payment_method\", type text},",
+                "            {\"payment_group\", type text}",
+                "    })",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Dim Promotion",
+        "description": "8 promotions with their real start and end dates.",
+        "columns": [
+          {
+            "name": "Promotion ID",
+            "dataType": "string",
+            "sourceColumn": "promotion_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Promotion Name",
+            "dataType": "string",
+            "sourceColumn": "promotion_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Promotion Type",
+            "dataType": "string",
+            "sourceColumn": "promotion_type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Start Date",
+            "dataType": "string",
+            "sourceColumn": "start_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "End Date",
+            "dataType": "string",
+            "sourceColumn": "end_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Discount Rate",
+            "dataType": "double",
+            "sourceColumn": "discount_rate",
+            "summarizeBy": "none",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Duration Days",
+            "dataType": "int64",
+            "sourceColumn": "duration_days",
+            "summarizeBy": "sum",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "Is Always On",
+            "dataType": "int64",
+            "sourceColumn": "is_always_on",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Discount %",
+            "dataType": "double",
+            "sourceColumn": "discount_pct",
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim Promotion",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvRoot & \"\\dim_promotion.csv\"), [Delimiter = \",\", Columns = 9, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {",
+                "            {\"promotion_id\", type text},",
+                "            {\"promotion_name\", type text},",
+                "            {\"promotion_type\", type text},",
+                "            {\"start_date\", type text},",
+                "            {\"end_date\", type text},",
+                "            {\"discount_rate\", type number},",
+                "            {\"duration_days\", Int64.Type},",
+                "            {\"is_always_on\", Int64.Type},",
+                "            {\"discount_pct\", type number}",
+                "    })",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Promotion Hierarchy",
+            "levels": [
+              {
+                "name": "Type",
+                "ordinal": 0,
+                "column": "Promotion Type"
+              },
+              {
+                "name": "Promotion",
+                "ordinal": 1,
+                "column": "Promotion Name"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Dim Employee",
+        "description": "240 employees, 8 per branch, with role and shift.",
+        "columns": [
+          {
+            "name": "Employee ID",
+            "dataType": "string",
+            "sourceColumn": "employee_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Branch ID",
+            "dataType": "string",
+            "sourceColumn": "branch_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Role",
+            "dataType": "string",
+            "sourceColumn": "role",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Shift",
+            "dataType": "string",
+            "sourceColumn": "shift",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim Employee",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvRoot & \"\\dim_employee.csv\"), [Delimiter = \",\", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {",
+                "            {\"employee_id\", type text},",
+                "            {\"branch_id\", type text},",
+                "            {\"role\", type text},",
+                "            {\"shift\", type text}",
+                "    })",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Employees",
+            "expression": [
+              "COUNTROWS( 'Dim Employee' )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "10 Workforce",
+            "description": "Employees in the dimension."
+          },
+          {
+            "name": "Card Employees",
+            "expression": [
+              "VAR v = [Employees]",
+              "RETURN",
+              "    \"👤 \"",
+              "        & IF ( ABS ( v ) >= 1000000, FORMAT ( v / 1000000, \"#,##0.##\" ) & \"M\",",
+              "            IF ( ABS ( v ) >= 1000, FORMAT ( v / 1000, \"#,##0.#\" ) & \"K\",",
+              "                FORMAT ( v, \"#,##0.##\" ) ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: 👤 icon plus the formatted value of [Employees]."
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Employee Hierarchy",
+            "levels": [
+              {
+                "name": "Role",
+                "ordinal": 0,
+                "column": "Role"
+              },
+              {
+                "name": "Shift",
+                "ordinal": 1,
+                "column": "Shift"
+              },
+              {
+                "name": "Employee",
+                "ordinal": 2,
+                "column": "Employee ID"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "RLS User Access",
+        "description": "Row-level security mapping: user to region or branch.",
+        "columns": [
+          {
+            "name": "User Email",
+            "dataType": "string",
+            "sourceColumn": "user_email",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Role",
+            "dataType": "string",
+            "sourceColumn": "role",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Access Value",
+            "dataType": "string",
+            "sourceColumn": "access_value",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Access Scope",
+            "dataType": "string",
+            "sourceColumn": "access_scope",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "RLS User Access",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvRoot & \"\\rls_useraccess.csv\"), [Delimiter = \",\", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {",
+                "            {\"user_email\", type text},",
+                "            {\"role\", type text},",
+                "            {\"access_value\", type text},",
+                "            {\"access_scope\", type text}",
+                "    })",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Fact Sales",
+        "description": "Sales lines: one row per product line within an order.",
+        "columns": [
+          {
+            "name": "Order ID",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Line ID",
+            "dataType": "int64",
+            "sourceColumn": "line_id",
+            "summarizeBy": "none",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Order Date",
+            "dataType": "string",
+            "sourceColumn": "order_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Order Time",
+            "dataType": "string",
+            "sourceColumn": "order_time",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Branch ID",
+            "dataType": "string",
+            "sourceColumn": "branch_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Product ID",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Customer ID",
+            "dataType": "string",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Channel",
+            "dataType": "string",
+            "sourceColumn": "channel",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Payment Method",
+            "dataType": "string",
+            "sourceColumn": "payment_method",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Quantity",
+            "dataType": "int64",
+            "sourceColumn": "quantity",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Unit Price",
+            "dataType": "double",
+            "sourceColumn": "unit_price",
+            "summarizeBy": "sum",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Discount",
+            "dataType": "double",
+            "sourceColumn": "discount",
+            "summarizeBy": "sum",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Net Sales (Line)",
+            "dataType": "double",
+            "sourceColumn": "net_sales",
+            "summarizeBy": "sum",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "COGS (Line)",
+            "dataType": "double",
+            "sourceColumn": "cogs",
+            "summarizeBy": "sum",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Gross Profit (Line)",
+            "dataType": "double",
+            "sourceColumn": "gross_profit",
+            "summarizeBy": "sum",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Prep Time Min",
+            "dataType": "int64",
+            "sourceColumn": "prep_time_min",
+            "summarizeBy": "sum",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Delivery Time Min",
+            "dataType": "int64",
+            "sourceColumn": "delivery_time_min",
+            "summarizeBy": "sum",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Customer Rating",
+            "dataType": "double",
+            "sourceColumn": "customer_rating",
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Order Status",
+            "dataType": "string",
+            "sourceColumn": "order_status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Date Key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "summarizeBy": "sum",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "Order Hour",
+            "dataType": "int64",
+            "sourceColumn": "order_hour",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Order Minute",
+            "dataType": "int64",
+            "sourceColumn": "order_minute",
+            "summarizeBy": "sum",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "Order Ts",
+            "dataType": "string",
+            "sourceColumn": "order_ts",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Gross Sales (Line)",
+            "dataType": "double",
+            "sourceColumn": "gross_sales",
+            "summarizeBy": "sum",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Discount Amount (Line)",
+            "dataType": "double",
+            "sourceColumn": "discount_amount",
+            "summarizeBy": "sum",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Order Status Final",
+            "dataType": "string",
+            "sourceColumn": "order_status_final",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Is Completed Line",
+            "dataType": "int64",
+            "sourceColumn": "is_completed_line",
+            "summarizeBy": "sum",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "Is Revenue Line",
+            "dataType": "int64",
+            "sourceColumn": "is_revenue_line",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Is Delivery Channel",
+            "dataType": "int64",
+            "sourceColumn": "is_delivery_channel",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "List Price",
+            "dataType": "double",
+            "sourceColumn": "list_price",
+            "summarizeBy": "sum",
+            "formatString": "#,0.00",
+            "isHidden": true
+          },
+          {
+            "name": "Price Source",
+            "dataType": "string",
+            "sourceColumn": "price_source",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Lines In Order",
+            "dataType": "int64",
+            "sourceColumn": "lines_in_order",
+            "summarizeBy": "sum",
+            "formatString": "#,0",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Fact Sales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvRoot & \"\\fact_sales.csv\"), [Delimiter = \",\", Columns = 32, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {",
+                "            {\"order_id\", type text},",
+                "            {\"line_id\", Int64.Type},",
+                "            {\"order_date\", type text},",
+                "            {\"order_time\", type text},",
+                "            {\"branch_id\", type text},",
+                "            {\"product_id\", type text},",
+                "            {\"customer_id\", type text},",
+                "            {\"channel\", type text},",
+                "            {\"payment_method\", type text},",
+                "            {\"quantity\", Int64.Type},",
+                "            {\"unit_price\", type number},",
+                "            {\"discount\", type number},",
+                "            {\"net_sales\", type number},",
+                "            {\"cogs\", type number},",
+                "            {\"gross_profit\", type number},",
+                "            {\"prep_time_min\", Int64.Type},",
+                "            {\"delivery_time_min\", Int64.Type},",
+                "            {\"customer_rating\", type number},",
+                "            {\"order_status\", type text},",
+                "            {\"date_key\", Int64.Type},",
+                "            {\"order_hour\", Int64.Type},",
+                "            {\"order_minute\", Int64.Type},",
+                "            {\"order_ts\", type text},",
+                "            {\"gross_sales\", type number},",
+                "            {\"discount_amount\", type number},",
+                "            {\"order_status_final\", type text},",
+                "            {\"is_completed_line\", Int64.Type},",
+                "            {\"is_revenue_line\", Int64.Type},",
+                "            {\"is_delivery_channel\", Int64.Type},",
+                "            {\"list_price\", type number},",
+                "            {\"price_source\", type text},",
+                "            {\"lines_in_order\", Int64.Type}",
+                "    })",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Net Sales",
+            "expression": [
+              "CALCULATE( SUM( 'Fact Sales'[Net Sales (Line)] ), 'Fact Sales'[Is Revenue Line] = 1 )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "01 Sales",
+            "description": "Revenue actually earned: quantity x price minus discount, on completed orders only."
+          },
+          {
+            "name": "Gross Sales",
+            "expression": [
+              "CALCULATE( SUM( 'Fact Sales'[Gross Sales (Line)] ), 'Fact Sales'[Is Revenue Line] = 1 )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "01 Sales",
+            "description": "Value before discount: quantity x unit price on completed orders."
+          },
+          {
+            "name": "Discount Amount",
+            "expression": [
+              "CALCULATE( SUM( 'Fact Sales'[Discount Amount (Line)] ), 'Fact Sales'[Is Revenue Line] = 1 )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "01 Sales",
+            "description": "Money given away as discount on completed orders."
+          },
+          {
+            "name": "Discount % of Gross",
+            "expression": [
+              "DIVIDE( [Discount Amount], [Gross Sales] )"
+            ],
+            "formatString": "0.00%",
+            "displayFolder": "01 Sales",
+            "description": "Share of gross value lost to discounting."
+          },
+          {
+            "name": "Total Sales (All Lines)",
+            "expression": [
+              "SUM( 'Fact Sales'[Net Sales (Line)] )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "01 Sales",
+            "description": "Every line, including cancelled and refunded ones. Used only to quantify the exclusion, never as a headline figure."
+          },
+          {
+            "name": "Sales MTD",
+            "expression": [
+              "TOTALMTD( [Net Sales], 'Dim Date'[Date] )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "01 Sales",
+            "description": "Net Sales from the first day of the visible month to the last visible date."
+          },
+          {
+            "name": "Sales YTD",
+            "expression": [
+              "TOTALYTD( [Net Sales], 'Dim Date'[Date] )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "01 Sales",
+            "description": "Net Sales from 1 January of the visible year to the last visible date."
+          },
+          {
+            "name": "Sales Previous Month",
+            "expression": [
+              "CALCULATE( [Net Sales], DATEADD( 'Dim Date'[Date], -1, MONTH ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "01 Sales",
+            "description": "Net Sales for the same day range one month earlier."
+          },
+          {
+            "name": "Sales Growth %",
+            "expression": [
+              "VAR Current = [Net Sales]",
+              "VAR Previous = [Sales Previous Month]",
+              "RETURN DIVIDE( Current - Previous, Previous )"
+            ],
+            "formatString": "0.00%",
+            "displayFolder": "01 Sales",
+            "description": "Month-on-month change in Net Sales."
+          },
+          {
+            "name": "Sales per Completed Order",
+            "expression": [
+              "DIVIDE( [Net Sales], [Completed Orders] )"
+            ],
+            "formatString": "#,##0.00",
+            "displayFolder": "01 Sales",
+            "description": "Net Sales divided by completed orders; identical to Average Order Value and kept as a named alias for slicer labels."
+          },
+          {
+            "name": "Sales Lines",
+            "expression": [
+              "CALCULATE( COUNTROWS( 'Fact Sales' ), 'Fact Sales'[Is Revenue Line] = 1 )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "01 Sales",
+            "description": "Count of revenue-bearing sales lines."
+          },
+          {
+            "name": "Average Lines per Order",
+            "expression": [
+              "DIVIDE( [Sales Lines], [Completed Orders] )"
+            ],
+            "formatString": "0.00",
+            "displayFolder": "01 Sales",
+            "description": "Basket size in product lines."
+          },
+          {
+            "name": "Gross Profit",
+            "expression": [
+              "CALCULATE( SUM( 'Fact Sales'[Gross Profit (Line)] ), 'Fact Sales'[Is Revenue Line] = 1 )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "02 Profit",
+            "description": "Net Sales minus cost of goods sold on completed orders."
+          },
+          {
+            "name": "Gross Margin %",
+            "expression": [
+              "DIVIDE( [Gross Profit], [Net Sales] )"
+            ],
+            "formatString": "0.00%",
+            "displayFolder": "02 Profit",
+            "description": "Gross Profit as a share of Net Sales."
+          },
+          {
+            "name": "COGS",
+            "expression": [
+              "CALCULATE( SUM( 'Fact Sales'[COGS (Line)] ), 'Fact Sales'[Is Revenue Line] = 1 )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "02 Profit",
+            "description": "Cost of goods sold on completed orders."
+          },
+          {
+            "name": "Profit Growth %",
+            "expression": [
+              "VAR Current = [Gross Profit]",
+              "VAR Previous = CALCULATE( [Gross Profit], DATEADD( 'Dim Date'[Date], -1, MONTH ) )",
+              "RETURN DIVIDE( Current - Previous, Previous )"
+            ],
+            "formatString": "0.00%",
+            "displayFolder": "02 Profit",
+            "description": "Month-on-month change in Gross Profit."
+          },
+          {
+            "name": "Margin Points vs Company",
+            "expression": [
+              "( [Gross Margin %] - CALCULATE( [Gross Margin %], ALL( 'Dim Product' ), ALL( 'Dim Branch' ) ) ) * 100"
+            ],
+            "formatString": "0.00",
+            "displayFolder": "02 Profit",
+            "description": "How far the current selection's margin sits from the company margin, in points."
+          },
+          {
+            "name": "Total Orders",
+            "expression": [
+              "DISTINCTCOUNT( 'Fact Sales'[Order ID] )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "03 Orders",
+            "description": "Distinct orders on any status, including cancelled and refunded."
+          },
+          {
+            "name": "Completed Orders",
+            "expression": [
+              "CALCULATE( DISTINCTCOUNT( 'Fact Sales'[Order ID] ), 'Fact Sales'[Is Revenue Line] = 1 )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "03 Orders",
+            "description": "Orders whose every line is Completed."
+          },
+          {
+            "name": "Cancelled Orders",
+            "expression": [
+              "CALCULATE( DISTINCTCOUNT( 'Fact Sales'[Order ID] ), 'Fact Sales'[Order Status Final] = \"Cancelled\" )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "03 Orders",
+            "description": "Orders cancelled at order level."
+          },
+          {
+            "name": "Refunded Orders",
+            "expression": [
+              "CALCULATE( DISTINCTCOUNT( 'Fact Sales'[Order ID] ), 'Fact Sales'[Order Status Final] = \"Refunded\" )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "03 Orders",
+            "description": "Orders refunded at order level."
+          },
+          {
+            "name": "Cancellation Rate %",
+            "expression": [
+              "DIVIDE( [Cancelled Orders] + [Refunded Orders], [Total Orders] )"
+            ],
+            "formatString": "0.00%",
+            "displayFolder": "03 Orders",
+            "description": "Share of orders that never became revenue."
+          },
+          {
+            "name": "Average Order Value",
+            "expression": [
+              "DIVIDE( [Net Sales], [Completed Orders] )"
+            ],
+            "formatString": "#,##0.00",
+            "displayFolder": "03 Orders",
+            "description": "Net Sales per completed order."
+          },
+          {
+            "name": "Units Sold",
+            "expression": [
+              "CALCULATE( SUM( 'Fact Sales'[Quantity] ), 'Fact Sales'[Is Revenue Line] = 1 )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "03 Orders",
+            "description": "Total product units sold on completed orders."
+          },
+          {
+            "name": "Average Units per Order",
+            "expression": [
+              "DIVIDE( [Units Sold], [Completed Orders] )"
+            ],
+            "formatString": "0.00",
+            "displayFolder": "03 Orders",
+            "description": "Units per completed order."
+          },
+          {
+            "name": "Promotion Discount Cost",
+            "expression": [
+              "CALCULATE( SUM( 'Fact Sales'[Discount Amount (Line)] ), 'Fact Sales'[Is Revenue Line] = 1, 'Fact Sales'[Discount Amount (Line)] > 0 )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "09 Promotions",
+            "description": "Discount actually given on completed lines that carried a discount."
+          },
+          {
+            "name": "Excluded Revenue (Cancelled + Refunded)",
+            "expression": [
+              "SUM( 'Fact Sales'[Net Sales (Line)] ) - [Net Sales]"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "11 Data Quality",
+            "description": "Value on cancelled and refunded lines that is deliberately kept out of revenue."
+          },
+          {
+            "name": "Data Quality Warnings",
+            "expression": [
+              "11"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "11 Data Quality",
+            "description": "Number of documented source-data warnings handled by an explicit rule."
+          },
+          {
+            "name": "Price Drift Lines",
+            "expression": [
+              "CALCULATE( COUNTROWS( 'Fact Sales' ), 'Fact Sales'[Price Source] = \"Revised Price\" )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "11 Data Quality",
+            "description": "Sales lines transacted at a price different from the product's list price."
+          },
+          {
+            "name": "Card Average Order Value",
+            "expression": [
+              "VAR v = [Average Order Value]",
+              "RETURN",
+              "    \"🛒 \"",
+              "        & IF ( ABS ( v ) >= 1000000, FORMAT ( v / 1000000, \"#,##0.##\" ) & \"M\",",
+              "            IF ( ABS ( v ) >= 1000, FORMAT ( v / 1000, \"#,##0.#\" ) & \"K\",",
+              "                FORMAT ( v, \"#,##0.##\" ) ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: 🛒 icon plus the formatted value of [Average Order Value]."
+          },
+          {
+            "name": "Card Average Units per Order",
+            "expression": [
+              "VAR v = [Average Units per Order]",
+              "RETURN",
+              "    \"🧮 \"",
+              "        & IF ( ABS ( v ) >= 1000000, FORMAT ( v / 1000000, \"#,##0.##\" ) & \"M\",",
+              "            IF ( ABS ( v ) >= 1000, FORMAT ( v / 1000, \"#,##0.#\" ) & \"K\",",
+              "                FORMAT ( v, \"#,##0.##\" ) ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: 🧮 icon plus the formatted value of [Average Units per Order]."
+          },
+          {
+            "name": "Card Completed Orders",
+            "expression": [
+              "VAR v = [Completed Orders]",
+              "RETURN",
+              "    \"🧾 \"",
+              "        & IF ( ABS ( v ) >= 1000000, FORMAT ( v / 1000000, \"#,##0.##\" ) & \"M\",",
+              "            IF ( ABS ( v ) >= 1000, FORMAT ( v / 1000, \"#,##0.#\" ) & \"K\",",
+              "                FORMAT ( v, \"#,##0.##\" ) ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: 🧾 icon plus the formatted value of [Completed Orders]."
+          },
+          {
+            "name": "Card Discount % of Gross",
+            "expression": [
+              "VAR v = [Discount % of Gross]",
+              "RETURN",
+              "    \"🔻 \" & FORMAT ( v, \"0.00%\" )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: 🔻 icon plus the formatted value of [Discount % of Gross]."
+          },
+          {
+            "name": "Card Gross Margin %",
+            "expression": [
+              "VAR v = [Gross Margin %]",
+              "RETURN",
+              "    \"📊 \" & FORMAT ( v, \"0.00%\" )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: 📊 icon plus the formatted value of [Gross Margin %]."
+          },
+          {
+            "name": "Card Gross Profit",
+            "expression": [
+              "VAR v = [Gross Profit]",
+              "RETURN",
+              "    \"📈 \"",
+              "        & IF ( ABS ( v ) >= 1000000, FORMAT ( v / 1000000, \"#,##0.##\" ) & \"M\",",
+              "            IF ( ABS ( v ) >= 1000, FORMAT ( v / 1000, \"#,##0.#\" ) & \"K\",",
+              "                FORMAT ( v, \"#,##0.##\" ) ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: 📈 icon plus the formatted value of [Gross Profit]."
+          },
+          {
+            "name": "Card Net Sales",
+            "expression": [
+              "VAR v = [Net Sales]",
+              "RETURN",
+              "    \"💰 \"",
+              "        & IF ( ABS ( v ) >= 1000000, FORMAT ( v / 1000000, \"#,##0.##\" ) & \"M\",",
+              "            IF ( ABS ( v ) >= 1000, FORMAT ( v / 1000, \"#,##0.#\" ) & \"K\",",
+              "                FORMAT ( v, \"#,##0.##\" ) ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: 💰 icon plus the formatted value of [Net Sales]."
+          },
+          {
+            "name": "Card Units Sold",
+            "expression": [
+              "VAR v = [Units Sold]",
+              "RETURN",
+              "    \"📦 \"",
+              "        & IF ( ABS ( v ) >= 1000000, FORMAT ( v / 1000000, \"#,##0.##\" ) & \"M\",",
+              "            IF ( ABS ( v ) >= 1000, FORMAT ( v / 1000, \"#,##0.#\" ) & \"K\",",
+              "                FORMAT ( v, \"#,##0.##\" ) ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: 📦 icon plus the formatted value of [Units Sold]."
+          }
+        ]
+      },
+      {
+        "name": "Fact Delivery",
+        "description": "Delivery orders: one row per delivered order.",
+        "columns": [
+          {
+            "name": "Order ID",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Order Date",
+            "dataType": "string",
+            "sourceColumn": "order_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Order Time",
+            "dataType": "string",
+            "sourceColumn": "order_time",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Branch ID",
+            "dataType": "string",
+            "sourceColumn": "branch_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Customer ID",
+            "dataType": "string",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Channel",
+            "dataType": "string",
+            "sourceColumn": "channel",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Delivery Partner",
+            "dataType": "string",
+            "sourceColumn": "delivery_partner",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Distance KM",
+            "dataType": "double",
+            "sourceColumn": "distance_km",
+            "summarizeBy": "none",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Prep Time Min",
+            "dataType": "int64",
+            "sourceColumn": "prep_time_min",
+            "summarizeBy": "sum",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Delivery Time Min",
+            "dataType": "int64",
+            "sourceColumn": "delivery_time_min",
+            "summarizeBy": "sum",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Total Delivery Time Min",
+            "dataType": "int64",
+            "sourceColumn": "total_delivery_time_min",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Delivery Status",
+            "dataType": "string",
+            "sourceColumn": "delivery_status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Customer Rating",
+            "dataType": "double",
+            "sourceColumn": "customer_rating",
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Date Key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "summarizeBy": "sum",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "Order Hour",
+            "dataType": "int64",
+            "sourceColumn": "order_hour",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Is Delivered",
+            "dataType": "int64",
+            "sourceColumn": "is_delivered",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Is On Time Status",
+            "dataType": "int64",
+            "sourceColumn": "is_on_time_status",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Is Within SLA",
+            "dataType": "int64",
+            "sourceColumn": "is_within_sla",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Is Failure",
+            "dataType": "int64",
+            "sourceColumn": "is_failure",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Delivery Speed Band",
+            "dataType": "string",
+            "sourceColumn": "delivery_speed_band",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Fact Delivery",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvRoot & \"\\fact_delivery.csv\"), [Delimiter = \",\", Columns = 20, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {",
+                "            {\"order_id\", type text},",
+                "            {\"order_date\", type text},",
+                "            {\"order_time\", type text},",
+                "            {\"branch_id\", type text},",
+                "            {\"customer_id\", type text},",
+                "            {\"channel\", type text},",
+                "            {\"delivery_partner\", type text},",
+                "            {\"distance_km\", type number},",
+                "            {\"prep_time_min\", Int64.Type},",
+                "            {\"delivery_time_min\", Int64.Type},",
+                "            {\"total_delivery_time_min\", Int64.Type},",
+                "            {\"delivery_status\", type text},",
+                "            {\"customer_rating\", type number},",
+                "            {\"date_key\", Int64.Type},",
+                "            {\"order_hour\", Int64.Type},",
+                "            {\"is_delivered\", Int64.Type},",
+                "            {\"is_on_time_status\", Int64.Type},",
+                "            {\"is_within_sla\", Int64.Type},",
+                "            {\"is_failure\", Int64.Type},",
+                "            {\"delivery_speed_band\", type text}",
+                "    })",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Deliveries",
+            "expression": [
+              "COUNTROWS( 'Fact Delivery' )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "07 Delivery",
+            "description": "Delivery orders in the period."
+          },
+          {
+            "name": "On-Time Deliveries",
+            "expression": [
+              "CALCULATE( COUNTROWS( 'Fact Delivery' ), 'Fact Delivery'[Is On Time Status] = 1 )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "07 Delivery",
+            "description": "Deliveries whose status is Delivered (not Late, Failed or Cancelled)."
+          },
+          {
+            "name": "On-Time Delivery Rate",
+            "expression": [
+              "DIVIDE( [On-Time Deliveries], CALCULATE( COUNTROWS( 'Fact Delivery' ), 'Fact Delivery'[Delivery Status] <> \"Cancelled\" ) )"
+            ],
+            "formatString": "0.00%",
+            "displayFolder": "07 Delivery",
+            "description": "Delivered as a share of all deliveries that were actually attempted."
+          },
+          {
+            "name": "Late Deliveries",
+            "expression": [
+              "CALCULATE( COUNTROWS( 'Fact Delivery' ), 'Fact Delivery'[Delivery Status] = \"Late\" )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "07 Delivery",
+            "description": "Deliveries that arrived late."
+          },
+          {
+            "name": "Failed Deliveries",
+            "expression": [
+              "CALCULATE( COUNTROWS( 'Fact Delivery' ), 'Fact Delivery'[Delivery Status] = \"Failed\" )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "07 Delivery",
+            "description": "Deliveries that failed outright."
+          },
+          {
+            "name": "Average Delivery Time",
+            "expression": [
+              "AVERAGE( 'Fact Delivery'[Total Delivery Time Min] )"
+            ],
+            "formatString": "#,##0.0",
+            "displayFolder": "07 Delivery",
+            "description": "Mean minutes from order to door (prep + transit)."
+          },
+          {
+            "name": "Average Prep Time",
+            "expression": [
+              "AVERAGE( 'Fact Delivery'[Prep Time Min] )"
+            ],
+            "formatString": "#,##0.0",
+            "displayFolder": "07 Delivery",
+            "description": "Mean kitchen minutes before handover."
+          },
+          {
+            "name": "Average Transit Time",
+            "expression": [
+              "AVERAGE( 'Fact Delivery'[Delivery Time Min] )"
+            ],
+            "formatString": "#,##0.0",
+            "displayFolder": "07 Delivery",
+            "description": "Mean minutes in transit, excluding kitchen time."
+          },
+          {
+            "name": "Within 45-Minute SLA %",
+            "expression": [
+              "AVERAGEX( 'Fact Delivery', 'Fact Delivery'[Is Within SLA] )"
+            ],
+            "formatString": "0.00%",
+            "displayFolder": "07 Delivery",
+            "description": "Share of deliveries completed inside a 45-minute target."
+          },
+          {
+            "name": "Average Delivery Rating",
+            "expression": [
+              "AVERAGE( 'Fact Delivery'[Customer Rating] )"
+            ],
+            "formatString": "0.00",
+            "displayFolder": "07 Delivery",
+            "description": "Mean customer rating on delivery orders."
+          },
+          {
+            "name": "Card Average Delivery Rating",
+            "expression": [
+              "VAR v = [Average Delivery Rating]",
+              "RETURN",
+              "    \"⭐ \"",
+              "        & IF ( ABS ( v ) >= 1000000, FORMAT ( v / 1000000, \"#,##0.##\" ) & \"M\",",
+              "            IF ( ABS ( v ) >= 1000, FORMAT ( v / 1000, \"#,##0.#\" ) & \"K\",",
+              "                FORMAT ( v, \"#,##0.##\" ) ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: ⭐ icon plus the formatted value of [Average Delivery Rating]."
+          },
+          {
+            "name": "Card Average Delivery Time",
+            "expression": [
+              "VAR v = [Average Delivery Time]",
+              "RETURN",
+              "    \"🚚 \"",
+              "        & IF ( ABS ( v ) >= 1000000, FORMAT ( v / 1000000, \"#,##0.##\" ) & \"M\",",
+              "            IF ( ABS ( v ) >= 1000, FORMAT ( v / 1000, \"#,##0.#\" ) & \"K\",",
+              "                FORMAT ( v, \"#,##0.##\" ) ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: 🚚 icon plus the formatted value of [Average Delivery Time]."
+          },
+          {
+            "name": "Card On-Time Delivery Rate",
+            "expression": [
+              "VAR v = [On-Time Delivery Rate]",
+              "RETURN",
+              "    \"⏱️ \" & FORMAT ( v, \"0.00%\" )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: ⏱️ icon plus the formatted value of [On-Time Delivery Rate]."
+          }
+        ]
+      },
+      {
+        "name": "Fact Inventory",
+        "description": "Inventory snapshot: one row per branch, product and month.",
+        "columns": [
+          {
+            "name": "Snapshot Month",
+            "dataType": "string",
+            "sourceColumn": "snapshot_month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Branch ID",
+            "dataType": "string",
+            "sourceColumn": "branch_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Product ID",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Opening Stock",
+            "dataType": "int64",
+            "sourceColumn": "opening_stock",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Received Qty",
+            "dataType": "int64",
+            "sourceColumn": "received_qty",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Sold Qty",
+            "dataType": "int64",
+            "sourceColumn": "sold_qty",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Waste Qty",
+            "dataType": "int64",
+            "sourceColumn": "waste_qty",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Closing Stock",
+            "dataType": "int64",
+            "sourceColumn": "closing_stock",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Snapshot Date Key",
+            "dataType": "int64",
+            "sourceColumn": "snapshot_date_key",
+            "summarizeBy": "sum",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "Available Qty",
+            "dataType": "int64",
+            "sourceColumn": "available_qty",
+            "summarizeBy": "sum",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "Waste Rate",
+            "dataType": "double",
+            "sourceColumn": "waste_rate",
+            "summarizeBy": "none",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Stock Turnover (Line)",
+            "dataType": "double",
+            "sourceColumn": "stock_turnover",
+            "summarizeBy": "none",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Stock Status",
+            "dataType": "string",
+            "sourceColumn": "stock_status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Is Low Stock",
+            "dataType": "int64",
+            "sourceColumn": "is_low_stock",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Closing Stock Value",
+            "dataType": "double",
+            "sourceColumn": "closing_stock_value",
+            "summarizeBy": "sum",
+            "formatString": "#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Fact Inventory",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvRoot & \"\\fact_inventory.csv\"), [Delimiter = \",\", Columns = 15, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {",
+                "            {\"snapshot_month\", type text},",
+                "            {\"branch_id\", type text},",
+                "            {\"product_id\", type text},",
+                "            {\"opening_stock\", Int64.Type},",
+                "            {\"received_qty\", Int64.Type},",
+                "            {\"sold_qty\", Int64.Type},",
+                "            {\"waste_qty\", Int64.Type},",
+                "            {\"closing_stock\", Int64.Type},",
+                "            {\"snapshot_date_key\", Int64.Type},",
+                "            {\"available_qty\", Int64.Type},",
+                "            {\"waste_rate\", type number},",
+                "            {\"stock_turnover\", type number},",
+                "            {\"stock_status\", type text},",
+                "            {\"is_low_stock\", Int64.Type},",
+                "            {\"closing_stock_value\", type number}",
+                "    })",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Stock",
+            "expression": [
+              "SUM( 'Fact Inventory'[Closing Stock] )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "08 Inventory",
+            "description": "Closing stock units across the visible branches and products."
+          },
+          {
+            "name": "Stock Value",
+            "expression": [
+              "SUM( 'Fact Inventory'[Closing Stock Value] )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "08 Inventory",
+            "description": "Closing stock valued at dimension unit cost."
+          },
+          {
+            "name": "Low Stock Items",
+            "expression": [
+              "CALCULATE( COUNTROWS( 'Fact Inventory' ), 'Fact Inventory'[Is Low Stock] = 1 )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "08 Inventory",
+            "description": "Branch-product-months below 50 units at month end."
+          },
+          {
+            "name": "Inventory Risk %",
+            "expression": [
+              "DIVIDE( [Low Stock Items], COUNTROWS( 'Fact Inventory' ) )"
+            ],
+            "formatString": "0.00%",
+            "displayFolder": "08 Inventory",
+            "description": "Share of stock snapshots that are low."
+          },
+          {
+            "name": "Waste Rate %",
+            "expression": [
+              "DIVIDE( SUM( 'Fact Inventory'[Waste Qty] ), SUM( 'Fact Inventory'[Available Qty] ) )"
+            ],
+            "formatString": "0.00%",
+            "displayFolder": "08 Inventory",
+            "description": "Waste as a share of everything available to sell."
+          },
+          {
+            "name": "Stock Turnover",
+            "expression": [
+              "DIVIDE( SUM( 'Fact Inventory'[Sold Qty] ), SUM( 'Fact Inventory'[Closing Stock] ) )"
+            ],
+            "formatString": "0.00",
+            "displayFolder": "08 Inventory",
+            "description": "Units sold per unit left in stock in the period."
+          },
+          {
+            "name": "Months of Stock Cover",
+            "expression": [
+              "DIVIDE( SUM( 'Fact Inventory'[Closing Stock] ), DIVIDE( SUM( 'Fact Inventory'[Sold Qty] ), DISTINCTCOUNT( 'Fact Inventory'[Snapshot Month] ) ) )"
+            ],
+            "formatString": "0.0",
+            "displayFolder": "08 Inventory",
+            "description": "How many months the current closing stock would last at the period's selling rate."
+          },
+          {
+            "name": "Card Inventory Risk %",
+            "expression": [
+              "VAR v = [Inventory Risk %]",
+              "RETURN",
+              "    \"🚨 \" & FORMAT ( v, \"0.00%\" )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: 🚨 icon plus the formatted value of [Inventory Risk %]."
+          },
+          {
+            "name": "Card Low Stock Items",
+            "expression": [
+              "VAR v = [Low Stock Items]",
+              "RETURN",
+              "    \"⚠️ \"",
+              "        & IF ( ABS ( v ) >= 1000000, FORMAT ( v / 1000000, \"#,##0.##\" ) & \"M\",",
+              "            IF ( ABS ( v ) >= 1000, FORMAT ( v / 1000, \"#,##0.#\" ) & \"K\",",
+              "                FORMAT ( v, \"#,##0.##\" ) ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: ⚠️ icon plus the formatted value of [Low Stock Items]."
+          },
+          {
+            "name": "Card Stock Value",
+            "expression": [
+              "VAR v = [Stock Value]",
+              "RETURN",
+              "    \"💰 \"",
+              "        & IF ( ABS ( v ) >= 1000000, FORMAT ( v / 1000000, \"#,##0.##\" ) & \"M\",",
+              "            IF ( ABS ( v ) >= 1000, FORMAT ( v / 1000, \"#,##0.#\" ) & \"K\",",
+              "                FORMAT ( v, \"#,##0.##\" ) ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: 💰 icon plus the formatted value of [Stock Value]."
+          },
+          {
+            "name": "Card Total Stock",
+            "expression": [
+              "VAR v = [Total Stock]",
+              "RETURN",
+              "    \"📦 \"",
+              "        & IF ( ABS ( v ) >= 1000000, FORMAT ( v / 1000000, \"#,##0.##\" ) & \"M\",",
+              "            IF ( ABS ( v ) >= 1000, FORMAT ( v / 1000, \"#,##0.#\" ) & \"K\",",
+              "                FORMAT ( v, \"#,##0.##\" ) ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: 📦 icon plus the formatted value of [Total Stock]."
+          },
+          {
+            "name": "Card Waste Rate %",
+            "expression": [
+              "VAR v = [Waste Rate %]",
+              "RETURN",
+              "    \"🗑️ \" & FORMAT ( v, \"0.00%\" )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: 🗑️ icon plus the formatted value of [Waste Rate %]."
+          }
+        ]
+      },
+      {
+        "name": "Fact Promotions",
+        "description": "Promotion reach: one row per promotion, branch, product and month.",
+        "columns": [
+          {
+            "name": "Snapshot Month",
+            "dataType": "string",
+            "sourceColumn": "snapshot_month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Promotion ID",
+            "dataType": "string",
+            "sourceColumn": "promotion_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Branch ID",
+            "dataType": "string",
+            "sourceColumn": "branch_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Product ID",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Discount Rate",
+            "dataType": "double",
+            "sourceColumn": "discount_rate",
+            "summarizeBy": "none",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Impressions",
+            "dataType": "int64",
+            "sourceColumn": "impressions",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Redemptions",
+            "dataType": "int64",
+            "sourceColumn": "redemptions",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Expected Sales Uplift",
+            "dataType": "double",
+            "sourceColumn": "expected_sales_uplift",
+            "summarizeBy": "none",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Snapshot Date Key",
+            "dataType": "int64",
+            "sourceColumn": "snapshot_date_key",
+            "summarizeBy": "sum",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "Redemption Rate",
+            "dataType": "double",
+            "sourceColumn": "redemption_rate",
+            "summarizeBy": "none",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Discount %",
+            "dataType": "double",
+            "sourceColumn": "discount_pct",
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Promo Start Date",
+            "dataType": "string",
+            "sourceColumn": "promo_start_date",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Promo End Date",
+            "dataType": "string",
+            "sourceColumn": "promo_end_date",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Is In Window",
+            "dataType": "int64",
+            "sourceColumn": "is_in_window",
+            "summarizeBy": "sum",
+            "formatString": "#,0",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Fact Promotions",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvRoot & \"\\fact_promotions.csv\"), [Delimiter = \",\", Columns = 14, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {",
+                "            {\"snapshot_month\", type text},",
+                "            {\"promotion_id\", type text},",
+                "            {\"branch_id\", type text},",
+                "            {\"product_id\", type text},",
+                "            {\"discount_rate\", type number},",
+                "            {\"impressions\", Int64.Type},",
+                "            {\"redemptions\", Int64.Type},",
+                "            {\"expected_sales_uplift\", type number},",
+                "            {\"snapshot_date_key\", Int64.Type},",
+                "            {\"redemption_rate\", type number},",
+                "            {\"discount_pct\", type number},",
+                "            {\"promo_start_date\", type text},",
+                "            {\"promo_end_date\", type text},",
+                "            {\"is_in_window\", Int64.Type}",
+                "    })",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Promotion Impressions",
+            "expression": [
+              "SUM( 'Fact Promotions'[Impressions] )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "09 Promotions",
+            "description": "Times promoted products were shown to a customer."
+          },
+          {
+            "name": "Promotion Redemptions",
+            "expression": [
+              "SUM( 'Fact Promotions'[Redemptions] )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "09 Promotions",
+            "description": "Times a promotion was used."
+          },
+          {
+            "name": "Redemption Rate %",
+            "expression": [
+              "DIVIDE( [Promotion Redemptions], [Promotion Impressions] )"
+            ],
+            "formatString": "0.00%",
+            "displayFolder": "09 Promotions",
+            "description": "Redemptions per impression."
+          },
+          {
+            "name": "Average Promotion Discount",
+            "expression": [
+              "AVERAGE( 'Fact Promotions'[Discount Rate] )"
+            ],
+            "formatString": "0.00%",
+            "displayFolder": "09 Promotions",
+            "description": "Mean discount rate carried by the visible promotions."
+          },
+          {
+            "name": "Expected Uplift %",
+            "expression": [
+              "AVERAGE( 'Fact Promotions'[Expected Sales Uplift] )"
+            ],
+            "formatString": "0.00%",
+            "displayFolder": "09 Promotions",
+            "description": "Modelled sales uplift attached to the promotion rows."
+          },
+          {
+            "name": "Card Redemption Rate %",
+            "expression": [
+              "VAR v = [Redemption Rate %]",
+              "RETURN",
+              "    \"🎯 \" & FORMAT ( v, \"0.00%\" )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: 🎯 icon plus the formatted value of [Redemption Rate %]."
+          }
+        ]
+      },
+      {
+        "name": "Fact Branch Operations",
+        "description": "Operations: one row per employee per day.",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "string",
+            "sourceColumn": "date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Branch ID",
+            "dataType": "string",
+            "sourceColumn": "branch_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Employee ID",
+            "dataType": "string",
+            "sourceColumn": "employee_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Orders Handled",
+            "dataType": "int64",
+            "sourceColumn": "orders_handled",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Avg Prep Time Min",
+            "dataType": "double",
+            "sourceColumn": "avg_prep_time_min",
+            "summarizeBy": "none",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Waste Rate",
+            "dataType": "double",
+            "sourceColumn": "waste_rate",
+            "summarizeBy": "none",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Stockout Rate",
+            "dataType": "double",
+            "sourceColumn": "stockout_rate",
+            "summarizeBy": "none",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Complaints (Line)",
+            "dataType": "int64",
+            "sourceColumn": "complaints",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Staff Hours",
+            "dataType": "double",
+            "sourceColumn": "staff_hours",
+            "summarizeBy": "none",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Orders Per Staff Hour (Line)",
+            "dataType": "double",
+            "sourceColumn": "orders_per_staff_hour",
+            "summarizeBy": "none",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Date Key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "summarizeBy": "sum",
+            "formatString": "#,0",
+            "isHidden": true
+          },
+          {
+            "name": "Day Name",
+            "dataType": "string",
+            "sourceColumn": "day_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Is Weekend EG",
+            "dataType": "int64",
+            "sourceColumn": "is_weekend_eg",
+            "summarizeBy": "sum",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Complaints Per 100 Orders (Line)",
+            "dataType": "double",
+            "sourceColumn": "complaints_per_100_orders",
+            "summarizeBy": "none",
+            "formatString": "0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Fact Branch Operations",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(CsvRoot & \"\\fact_branch_operations.csv\"), [Delimiter = \",\", Columns = 14, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {",
+                "            {\"date\", type text},",
+                "            {\"branch_id\", type text},",
+                "            {\"employee_id\", type text},",
+                "            {\"orders_handled\", Int64.Type},",
+                "            {\"avg_prep_time_min\", type number},",
+                "            {\"waste_rate\", type number},",
+                "            {\"stockout_rate\", type number},",
+                "            {\"complaints\", Int64.Type},",
+                "            {\"staff_hours\", type number},",
+                "            {\"orders_per_staff_hour\", type number},",
+                "            {\"date_key\", Int64.Type},",
+                "            {\"day_name\", type text},",
+                "            {\"is_weekend_eg\", Int64.Type},",
+                "            {\"complaints_per_100_orders\", type number}",
+                "    })",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Orders Handled (Ops)",
+            "expression": [
+              "SUM( 'Fact Branch Operations'[Orders Handled] )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "10 Workforce",
+            "description": "Orders handled as recorded by the operations dataset."
+          },
+          {
+            "name": "Orders per Staff Hour",
+            "expression": [
+              "DIVIDE( SUM( 'Fact Branch Operations'[Orders Handled] ), SUM( 'Fact Branch Operations'[Staff Hours] ) )"
+            ],
+            "formatString": "0.00",
+            "displayFolder": "10 Workforce",
+            "description": "Weighted productivity: orders handled per hour worked."
+          },
+          {
+            "name": "Average Prep Time (Ops)",
+            "expression": [
+              "AVERAGE( 'Fact Branch Operations'[Avg Prep Time Min] )"
+            ],
+            "formatString": "0.00",
+            "displayFolder": "10 Workforce",
+            "description": "Mean kitchen prep minutes recorded by operations."
+          },
+          {
+            "name": "Waste Rate (Ops)",
+            "expression": [
+              "AVERAGE( 'Fact Branch Operations'[Waste Rate] )"
+            ],
+            "formatString": "0.00%",
+            "displayFolder": "10 Workforce",
+            "description": "Mean waste rate recorded per employee-day."
+          },
+          {
+            "name": "Stockout Rate (Ops)",
+            "expression": [
+              "AVERAGE( 'Fact Branch Operations'[Stockout Rate] )"
+            ],
+            "formatString": "0.00%",
+            "displayFolder": "10 Workforce",
+            "description": "Mean stockout rate recorded per employee-day."
+          },
+          {
+            "name": "Complaints",
+            "expression": [
+              "SUM( 'Fact Branch Operations'[Complaints (Line)] )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "10 Workforce",
+            "description": "Complaints logged in the period."
+          },
+          {
+            "name": "Complaints per 100 Orders",
+            "expression": [
+              "DIVIDE( [Complaints], [Orders Handled (Ops)] ) * 100"
+            ],
+            "formatString": "0.00",
+            "displayFolder": "10 Workforce",
+            "description": "Complaint intensity, normalised for volume."
+          },
+          {
+            "name": "Card Average Prep Time (Ops)",
+            "expression": [
+              "VAR v = [Average Prep Time (Ops)]",
+              "RETURN",
+              "    \"⏱️ \"",
+              "        & IF ( ABS ( v ) >= 1000000, FORMAT ( v / 1000000, \"#,##0.##\" ) & \"M\",",
+              "            IF ( ABS ( v ) >= 1000, FORMAT ( v / 1000, \"#,##0.#\" ) & \"K\",",
+              "                FORMAT ( v, \"#,##0.##\" ) ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: ⏱️ icon plus the formatted value of [Average Prep Time (Ops)]."
+          },
+          {
+            "name": "Card Complaints",
+            "expression": [
+              "VAR v = [Complaints]",
+              "RETURN",
+              "    \"😠 \"",
+              "        & IF ( ABS ( v ) >= 1000000, FORMAT ( v / 1000000, \"#,##0.##\" ) & \"M\",",
+              "            IF ( ABS ( v ) >= 1000, FORMAT ( v / 1000, \"#,##0.#\" ) & \"K\",",
+              "                FORMAT ( v, \"#,##0.##\" ) ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: 😠 icon plus the formatted value of [Complaints]."
+          },
+          {
+            "name": "Card Complaints per 100 Orders",
+            "expression": [
+              "VAR v = [Complaints per 100 Orders]",
+              "RETURN",
+              "    \"📉 \"",
+              "        & IF ( ABS ( v ) >= 1000000, FORMAT ( v / 1000000, \"#,##0.##\" ) & \"M\",",
+              "            IF ( ABS ( v ) >= 1000, FORMAT ( v / 1000, \"#,##0.#\" ) & \"K\",",
+              "                FORMAT ( v, \"#,##0.##\" ) ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: 📉 icon plus the formatted value of [Complaints per 100 Orders]."
+          },
+          {
+            "name": "Card Orders Handled (Ops)",
+            "expression": [
+              "VAR v = [Orders Handled (Ops)]",
+              "RETURN",
+              "    \"🧾 \"",
+              "        & IF ( ABS ( v ) >= 1000000, FORMAT ( v / 1000000, \"#,##0.##\" ) & \"M\",",
+              "            IF ( ABS ( v ) >= 1000, FORMAT ( v / 1000, \"#,##0.#\" ) & \"K\",",
+              "                FORMAT ( v, \"#,##0.##\" ) ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: 🧾 icon plus the formatted value of [Orders Handled (Ops)]."
+          },
+          {
+            "name": "Card Orders per Staff Hour",
+            "expression": [
+              "VAR v = [Orders per Staff Hour]",
+              "RETURN",
+              "    \"⚡ \"",
+              "        & IF ( ABS ( v ) >= 1000000, FORMAT ( v / 1000000, \"#,##0.##\" ) & \"M\",",
+              "            IF ( ABS ( v ) >= 1000, FORMAT ( v / 1000, \"#,##0.#\" ) & \"K\",",
+              "                FORMAT ( v, \"#,##0.##\" ) ) )"
+            ],
+            "formatString": "#,##0",
+            "displayFolder": "99 KPI cards",
+            "description": "Display text for the KPI card: ⚡ icon plus the formatted value of [Orders per Staff Hour]."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "rel_factsales_datekey",
+        "fromTable": "Fact Sales",
+        "fromColumn": "Date Key",
+        "toTable": "Dim Date",
+        "toColumn": "Date Key",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_factsales_productid",
+        "fromTable": "Fact Sales",
+        "fromColumn": "Product ID",
+        "toTable": "Dim Product",
+        "toColumn": "Product ID",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_factsales_branchid",
+        "fromTable": "Fact Sales",
+        "fromColumn": "Branch ID",
+        "toTable": "Dim Branch",
+        "toColumn": "Branch ID",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_factsales_customerid",
+        "fromTable": "Fact Sales",
+        "fromColumn": "Customer ID",
+        "toTable": "Dim Customer",
+        "toColumn": "Customer ID",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_factsales_channel",
+        "fromTable": "Fact Sales",
+        "fromColumn": "Channel",
+        "toTable": "Dim Channel",
+        "toColumn": "Channel Name",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_factsales_paymentmethod",
+        "fromTable": "Fact Sales",
+        "fromColumn": "Payment Method",
+        "toTable": "Dim Payment",
+        "toColumn": "Payment Method",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_factdelivery_datekey",
+        "fromTable": "Fact Delivery",
+        "fromColumn": "Date Key",
+        "toTable": "Dim Date",
+        "toColumn": "Date Key",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_factdelivery_branchid",
+        "fromTable": "Fact Delivery",
+        "fromColumn": "Branch ID",
+        "toTable": "Dim Branch",
+        "toColumn": "Branch ID",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_factdelivery_customerid",
+        "fromTable": "Fact Delivery",
+        "fromColumn": "Customer ID",
+        "toTable": "Dim Customer",
+        "toColumn": "Customer ID",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_factdelivery_channel",
+        "fromTable": "Fact Delivery",
+        "fromColumn": "Channel",
+        "toTable": "Dim Channel",
+        "toColumn": "Channel Name",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_factinventory_snapshotdatekey",
+        "fromTable": "Fact Inventory",
+        "fromColumn": "Snapshot Date Key",
+        "toTable": "Dim Date",
+        "toColumn": "Date Key",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_factinventory_branchid",
+        "fromTable": "Fact Inventory",
+        "fromColumn": "Branch ID",
+        "toTable": "Dim Branch",
+        "toColumn": "Branch ID",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_factinventory_productid",
+        "fromTable": "Fact Inventory",
+        "fromColumn": "Product ID",
+        "toTable": "Dim Product",
+        "toColumn": "Product ID",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_factpromotions_snapshotdatekey",
+        "fromTable": "Fact Promotions",
+        "fromColumn": "Snapshot Date Key",
+        "toTable": "Dim Date",
+        "toColumn": "Date Key",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_factpromotions_promotionid",
+        "fromTable": "Fact Promotions",
+        "fromColumn": "Promotion ID",
+        "toTable": "Dim Promotion",
+        "toColumn": "Promotion ID",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_factpromotions_branchid",
+        "fromTable": "Fact Promotions",
+        "fromColumn": "Branch ID",
+        "toTable": "Dim Branch",
+        "toColumn": "Branch ID",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_factpromotions_productid",
+        "fromTable": "Fact Promotions",
+        "fromColumn": "Product ID",
+        "toTable": "Dim Product",
+        "toColumn": "Product ID",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_factbranchoperations_datekey",
+        "fromTable": "Fact Branch Operations",
+        "fromColumn": "Date Key",
+        "toTable": "Dim Date",
+        "toColumn": "Date Key",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_factbranchoperations_branchid",
+        "fromTable": "Fact Branch Operations",
+        "fromColumn": "Branch ID",
+        "toTable": "Dim Branch",
+        "toColumn": "Branch ID",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_factbranchoperations_employeeid",
+        "fromTable": "Fact Branch Operations",
+        "fromColumn": "Employee ID",
+        "toTable": "Dim Employee",
+        "toColumn": "Employee ID",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "rel_dimemployee_branchid",
+        "fromTable": "Dim Employee",
+        "fromColumn": "Branch ID",
+        "toTable": "Dim Branch",
+        "toColumn": "Branch ID",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": false
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Dim Date\", \"Dim Product\", \"Dim Branch\", \"Dim Customer\", \"Dim Channel\", \"Dim Payment\", \"Dim Promotion\", \"Dim Employee\", \"RLS User Access\", \"Fact Sales\", \"Fact Delivery\", \"Fact Inventory\", \"Fact Promotions\", \"Fact Branch Operations\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "1"
+      }
+    ]
+  }
+}

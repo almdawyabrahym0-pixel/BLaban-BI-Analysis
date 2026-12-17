@@ -1,0 +1,60 @@
+/* ============================================================================
+   10 Workforce Measures
+   B.Laban Business Intelligence & Data Analytics — DAX measure library
+   Prepared by DA.HEMA
+
+   Conventions used across every measure:
+   * Revenue means completed orders only: 'Fact Sales'[Is Revenue Line] = 1.
+   * Every division uses DIVIDE() so a zero denominator returns blank, not an error.
+   * Time intelligence assumes 'Dim Date'[Date] is marked as the date table and is
+     continuous from 2025-01-01 to 2025-12-31.
+   * No measure references a column that does not exist in the model.
+   ========================================================================== */
+
+// Orders handled as recorded by the operations dataset.
+// Unit: orders. This figure is roughly 26x the order volume in Fact Sales and cannot be reconciled to it; it is an independent operational count.
+// Table: 'Fact Branch Operations'  |  Format string: #,##0
+MEASURE Orders Handled (Ops) =
+    SUM( 'Fact Branch Operations'[Orders Handled] )
+
+// Weighted productivity: orders handled per hour worked.
+// Unit: orders/hour. Weighted by hours, unlike the row-level average.
+// Table: 'Fact Branch Operations'  |  Format string: 0.00
+MEASURE Orders per Staff Hour =
+    DIVIDE( SUM( 'Fact Branch Operations'[Orders Handled] ), SUM( 'Fact Branch Operations'[Staff Hours] ) )
+
+// Mean kitchen prep minutes recorded by operations.
+// Unit: minutes. Employee-day grain.
+// Table: 'Fact Branch Operations'  |  Format string: 0.00
+MEASURE Average Prep Time (Ops) =
+    AVERAGE( 'Fact Branch Operations'[Avg Prep Time Min] )
+
+// Mean waste rate recorded per employee-day.
+// Unit: %. Simple average across rows.
+// Table: 'Fact Branch Operations'  |  Format string: 0.00%
+MEASURE Waste Rate (Ops) =
+    AVERAGE( 'Fact Branch Operations'[Waste Rate] )
+
+// Mean stockout rate recorded per employee-day.
+// Unit: %. Simple average across rows.
+// Table: 'Fact Branch Operations'  |  Format string: 0.00%
+MEASURE Stockout Rate (Ops) =
+    AVERAGE( 'Fact Branch Operations'[Stockout Rate] )
+
+// Complaints logged in the period.
+// Unit: complaints. Integer count per employee-day.
+// Table: 'Fact Branch Operations'  |  Format string: #,##0
+MEASURE Complaints =
+    SUM( 'Fact Branch Operations'[Complaints] )
+
+// Complaint intensity, normalised for volume.
+// Unit: per 100 orders. Uses the operations order count as the denominator.
+// Table: 'Fact Branch Operations'  |  Format string: 0.00
+MEASURE Complaints per 100 Orders =
+    DIVIDE( [Complaints], [Orders Handled (Ops)] ) * 100
+
+// Employees in the dimension.
+// Unit: employees. 8 per branch across 30 branches.
+// Table: 'Dim Employee'  |  Format string: #,##0
+MEASURE Employees =
+    COUNTROWS( 'Dim Employee' )

@@ -1,0 +1,41 @@
+product_id,product_name,category,subcategory,unit_price,unit_cost,unit_margin,margin_pct,price_band,category_sort
+P001,Plain Rice Pudding,Rice Pudding,Classic,45.0,15.0,30.0,66.67,Value,6
+P002,Belgian Lotus Pudding Rice,Rice Pudding,Premium,75.0,28.0,47.0,62.67,Core,6
+P003,Rice Pudding Nuts,Rice Pudding,Nuts,70.0,27.0,43.0,61.43,Value,6
+P004,Rice Pudding Mango,Rice Pudding,Fruit,80.0,31.0,49.0,61.25,Core,6
+P005,Qashtota Rice Pudding Cream,Qashtota,Classic,85.0,34.0,51.0,60.0,Core,5
+P006,Qashtota Rice Pudding Nuts,Qashtota,Nuts,95.0,39.0,56.0,58.95,Core,5
+P007,Qashtota Rice Pudding Mango,Qashtota,Fruit,100.0,42.0,58.0,58.0,Core,5
+P008,Qashtota Lotus,Qashtota,Premium,105.0,45.0,60.0,57.14,Premium,5
+P009,Qashtota Super Lux,Qashtota,Premium,125.0,57.0,68.0,54.4,Premium,5
+P010,Qashtota Caramel,Qashtota,Caramel,95.0,40.0,55.0,57.89,Core,5
+P011,Koshari Lotus Small,Koshari,Lotus,65.0,28.0,37.0,56.92,Value,4
+P012,Koshari Mango Small,Koshari,Fruit,70.0,30.0,40.0,57.14,Value,4
+P013,Koshari Nutella Small,Koshari,Chocolate,70.0,31.0,39.0,55.71,Value,4
+P014,Koshari Pistachio Small,Koshari,Pistachio,75.0,34.0,41.0,54.67,Core,4
+P015,Koshari Kinder Small,Koshari,Chocolate,75.0,34.0,41.0,54.67,Core,4
+P016,Koshari Lotus Large,Koshari,Lotus,90.0,39.0,51.0,56.67,Core,4
+P017,Koshari Mango Large,Koshari,Fruit,95.0,41.0,54.0,56.84,Core,4
+P018,Koshari Nutella Large,Koshari,Chocolate,95.0,42.0,53.0,55.79,Core,4
+P019,Koshari Pistachio Large,Koshari,Pistachio,105.0,47.0,58.0,55.24,Premium,4
+P020,Koshari Kinder Large,Koshari,Chocolate,105.0,47.0,58.0,55.24,Premium,4
+P021,Koshari Pistachio Lotus Large,Koshari,Premium,115.0,53.0,62.0,53.91,Premium,4
+P022,Qashtota Nuts Plate,Qashtota,Nuts,90.0,38.0,52.0,57.78,Core,5
+P023,Qashtota Mango Plate,Qashtota,Fruit,95.0,40.0,55.0,57.89,Core,5
+P024,Qashtota Lotus Plate,Qashtota,Premium,100.0,43.0,57.0,57.0,Core,5
+P025,Remontada Mango,Qashtota,Fruit,120.0,52.0,68.0,56.67,Premium,5
+P026,Bambouza Small Nuts,Bambouza,Nuts,85.0,39.0,46.0,54.12,Core,1
+P027,Bambouza Large Nuts,Bambouza,Nuts,115.0,54.0,61.0,53.04,Premium,1
+P028,Bambouza Small Qeshta,Bambouza,Qeshta,90.0,42.0,48.0,53.33,Core,1
+P029,Bambouza Large Qeshta,Bambouza,Qeshta,120.0,57.0,63.0,52.5,Premium,1
+P030,Bambouza Small Lotus,Bambouza,Lotus,90.0,42.0,48.0,53.33,Core,1
+P031,Bambouza Large Lotus,Bambouza,Lotus,120.0,57.0,63.0,52.5,Premium,1
+P032,Empo Pistachio,Drinks,Pistachio,90.0,38.0,52.0,57.78,Core,3
+P033,Empo Hazelnut,Drinks,Hazelnut,85.0,36.0,49.0,57.65,Core,3
+P034,Empo Chocolate,Drinks,Chocolate,80.0,34.0,46.0,57.5,Core,3
+P035,Empo Lotus,Drinks,Lotus,85.0,36.0,49.0,57.65,Core,3
+P036,Empo Mango,Drinks,Fruit,80.0,34.0,46.0,57.5,Core,3
+P037,Empo Strawberry,Drinks,Fruit,80.0,34.0,46.0,57.5,Core,3
+P038,Empo Mixed Berry,Drinks,Fruit,85.0,36.0,49.0,57.65,Core,3
+P039,Dubai Crepe,Crepes,Premium,130.0,60.0,70.0,53.85,Premium,2
+P040,Crepe Bombastic,Crepes,Premium,150.0,70.0,80.0,53.33,Premium,2

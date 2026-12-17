@@ -1,0 +1,86 @@
+/* ============================================================================
+   01 Sales Measures
+   B.Laban Business Intelligence & Data Analytics — DAX measure library
+   Prepared by DA.HEMA
+
+   Conventions used across every measure:
+   * Revenue means completed orders only: 'Fact Sales'[Is Revenue Line] = 1.
+   * Every division uses DIVIDE() so a zero denominator returns blank, not an error.
+   * Time intelligence assumes 'Dim Date'[Date] is marked as the date table and is
+     continuous from 2025-01-01 to 2025-12-31.
+   * No measure references a column that does not exist in the model.
+   ========================================================================== */
+
+// Revenue actually earned: quantity x price minus discount, on completed orders only.
+// Unit: EGP. Cancelled and refunded orders are excluded. Using the line status instead of the order status overstates revenue by 992,428 EGP (9.55%).
+// Table: 'Fact Sales'  |  Format string: #,##0
+MEASURE Net Sales =
+    CALCULATE( SUM( 'Fact Sales'[Net Sales] ), 'Fact Sales'[Is Revenue Line] = 1 )
+
+// Value before discount: quantity x unit price on completed orders.
+// Unit: EGP. Gross Sales - Discount Amount = Net Sales.
+// Table: 'Fact Sales'  |  Format string: #,##0
+MEASURE Gross Sales =
+    CALCULATE( SUM( 'Fact Sales'[Gross Sales] ), 'Fact Sales'[Is Revenue Line] = 1 )
+
+// Money given away as discount on completed orders.
+// Unit: EGP. Discount is stored per line as an absolute amount, not a percentage.
+// Table: 'Fact Sales'  |  Format string: #,##0
+MEASURE Discount Amount =
+    CALCULATE( SUM( 'Fact Sales'[Discount Amount] ), 'Fact Sales'[Is Revenue Line] = 1 )
+
+// Share of gross value lost to discounting.
+// Unit: %. A blend of promotion discounts and manual line discounts.
+// Table: 'Fact Sales'  |  Format string: 0.00%
+MEASURE Discount % of Gross =
+    DIVIDE( [Discount Amount], [Gross Sales] )
+
+// Every line, including cancelled and refunded ones. Used only to quantify the exclusion, never as a headline figure.
+// Unit: EGP. Higher than Net Sales by the excluded amount; kept for reconciliation.
+// Table: 'Fact Sales'  |  Format string: #,##0
+MEASURE Total Sales (All Lines) =
+    SUM( 'Fact Sales'[Net Sales] )
+
+// Net Sales from the first day of the visible month to the last visible date.
+// Unit: EGP. Needs Dim Date marked as a date table with a continuous date column.
+// Table: 'Fact Sales'  |  Format string: #,##0
+MEASURE Sales MTD =
+    TOTALMTD( [Net Sales], 'Dim Date'[Date] )
+
+// Net Sales from 1 January of the visible year to the last visible date.
+// Unit: EGP. The dataset covers one calendar year, so YTD and annual totals coincide at 31 Dec.
+// Table: 'Fact Sales'  |  Format string: #,##0
+MEASURE Sales YTD =
+    TOTALYTD( [Net Sales], 'Dim Date'[Date] )
+
+// Net Sales for the same day range one month earlier.
+// Unit: EGP. Returns blank for January because there is no December 2024 in the dataset.
+// Table: 'Fact Sales'  |  Format string: #,##0
+MEASURE Sales Previous Month =
+    CALCULATE( [Net Sales], DATEADD( 'Dim Date'[Date], -1, MONTH ) )
+
+// Month-on-month change in Net Sales.
+// Unit: %. Blank in January. The data is synthetic and deliberately flat, so growth stays inside a narrow band all year.
+// Table: 'Fact Sales'  |  Format string: 0.00%
+MEASURE Sales Growth % =
+    VAR Current = [Net Sales]
+    VAR Previous = [Sales Previous Month]
+    RETURN DIVIDE( Current - Previous, Previous )
+
+// Net Sales divided by completed orders; identical to Average Order Value and kept as a named alias for slicer labels.
+// Unit: EGP. Order level, not line level.
+// Table: 'Fact Sales'  |  Format string: #,##0.00
+MEASURE Sales per Completed Order =
+    DIVIDE( [Net Sales], [Completed Orders] )
+
+// Count of revenue-bearing sales lines.
+// Unit: lines. Line grain: one product in one order.
+// Table: 'Fact Sales'  |  Format string: #,##0
+MEASURE Sales Lines =
+    CALCULATE( COUNTROWS( 'Fact Sales' ), 'Fact Sales'[Is Revenue Line] = 1 )
+
+// Basket size in product lines.
+// Unit: lines/order. Uses completed orders only.
+// Table: 'Fact Sales'  |  Format string: 0.00
+MEASURE Average Lines per Order =
+    DIVIDE( [Sales Lines], [Completed Orders] )

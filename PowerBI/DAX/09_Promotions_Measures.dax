@@ -1,0 +1,48 @@
+/* ============================================================================
+   09 Promotions Measures
+   B.Laban Business Intelligence & Data Analytics — DAX measure library
+   Prepared by DA.HEMA
+
+   Conventions used across every measure:
+   * Revenue means completed orders only: 'Fact Sales'[Is Revenue Line] = 1.
+   * Every division uses DIVIDE() so a zero denominator returns blank, not an error.
+   * Time intelligence assumes 'Dim Date'[Date] is marked as the date table and is
+     continuous from 2025-01-01 to 2025-12-31.
+   * No measure references a column that does not exist in the model.
+   ========================================================================== */
+
+// Times promoted products were shown to a customer.
+// Unit: impressions. Synthetic reach data.
+// Table: 'Fact Promotions'  |  Format string: #,##0
+MEASURE Promotion Impressions =
+    SUM( 'Fact Promotions'[Impressions] )
+
+// Times a promotion was used.
+// Unit: redemptions. Synthetic redemption data.
+// Table: 'Fact Promotions'  |  Format string: #,##0
+MEASURE Promotion Redemptions =
+    SUM( 'Fact Promotions'[Redemptions] )
+
+// Redemptions per impression.
+// Unit: %. Company-wide average is 6.95%.
+// Table: 'Fact Promotions'  |  Format string: 0.00%
+MEASURE Redemption Rate % =
+    DIVIDE( [Promotion Redemptions], [Promotion Impressions] )
+
+// Mean discount rate carried by the visible promotions.
+// Unit: %. Simple average across rows, not weighted by impressions.
+// Table: 'Fact Promotions'  |  Format string: 0.00%
+MEASURE Average Promotion Discount =
+    AVERAGE( 'Fact Promotions'[Discount Rate] )
+
+// Modelled sales uplift attached to the promotion rows.
+// Unit: %. A dataset column, not a measured outcome.
+// Table: 'Fact Promotions'  |  Format string: 0.00%
+MEASURE Expected Uplift % =
+    AVERAGE( 'Fact Promotions'[Expected Sales Uplift] )
+
+// Discount actually given on completed lines that carried a discount.
+// Unit: EGP. Not attributable to a specific promotion: the sales fact records the amount, not the promotion ID.
+// Table: 'Fact Sales'  |  Format string: #,##0
+MEASURE Promotion Discount Cost =
+    CALCULATE( SUM( 'Fact Sales'[Discount Amount] ), 'Fact Sales'[Is Revenue Line] = 1, 'Fact Sales'[Discount Amount] > 0 )

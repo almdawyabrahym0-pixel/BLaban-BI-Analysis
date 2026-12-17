@@ -1,0 +1,58 @@
+/* ============================================================================
+   06 Customers Measures
+   B.Laban Business Intelligence & Data Analytics — DAX measure library
+   Prepared by DA.HEMA
+
+   Conventions used across every measure:
+   * Revenue means completed orders only: 'Fact Sales'[Is Revenue Line] = 1.
+   * Every division uses DIVIDE() so a zero denominator returns blank, not an error.
+   * Time intelligence assumes 'Dim Date'[Date] is marked as the date table and is
+     continuous from 2025-01-01 to 2025-12-31.
+   * No measure references a column that does not exist in the model.
+   ========================================================================== */
+
+// Customers in the dimension, active or not.
+// Unit: customers. The dimension holds 10,000 customers, 243 of whom never order.
+// Table: 'Dim Customer'  |  Format string: #,##0
+MEASURE Total Customers =
+    COUNTROWS( 'Dim Customer' )
+
+// Customers with at least one completed order.
+// Unit: customers. The correct denominator for orders per customer.
+// Table: 'Dim Customer'  |  Format string: #,##0
+MEASURE Active Customers =
+    CALCULATE( DISTINCTCOUNT( 'Fact Sales'[Customer ID] ), 'Fact Sales'[Is Revenue Line] = 1 )
+
+// Orders per buying customer.
+// Unit: orders/customer. Dividing by Total Customers instead gives a lower, misleading figure.
+// Table: 'Dim Customer'  |  Format string: 0.00
+MEASURE Average Orders per Customer =
+    DIVIDE( [Completed Orders], [Active Customers] )
+
+// Average Net Sales per buying customer.
+// Unit: EGP. Mean, not median; the deck shows both.
+// Table: 'Dim Customer'  |  Format string: #,##0.00
+MEASURE Revenue per Customer =
+    DIVIDE( [Net Sales], [Active Customers] )
+
+// Share of buying customers with two or more completed orders.
+// Unit: %. Uses completed orders only.
+// Table: 'Dim Customer'  |  Format string: 0.00%
+MEASURE Repeat Customer % =
+    VAR PerCustomer = ADDCOLUMNS( VALUES( 'Dim Customer'[Customer ID] ), "O", CALCULATE( DISTINCTCOUNT( 'Fact Sales'[Order ID] ), 'Fact Sales'[Is Revenue Line] = 1 ) )
+    VAR Repeat = COUNTROWS( FILTER( PerCustomer, [O] >= 2 ) )
+    RETURN DIVIDE( Repeat, COUNTROWS( PerCustomer ) )
+
+// Share of buying customers with exactly one completed order.
+// Unit: %. The acquisition-quality counterweight to Repeat Customer %.
+// Table: 'Dim Customer'  |  Format string: 0.00%
+MEASURE One-Order Customer % =
+    VAR PerCustomer = ADDCOLUMNS( VALUES( 'Dim Customer'[Customer ID] ), "O", CALCULATE( DISTINCTCOUNT( 'Fact Sales'[Order ID] ), 'Fact Sales'[Is Revenue Line] = 1 ) )
+    VAR Single = COUNTROWS( FILTER( PerCustomer, [O] = 1 ) )
+    RETURN DIVIDE( Single, COUNTROWS( PerCustomer ) )
+
+// Distinct customers in the current filter context.
+// Unit: customers. Context-aware.
+// Table: 'Dim Customer'  |  Format string: #,##0
+MEASURE Customers Buying =
+    CALCULATE( DISTINCTCOUNT( 'Fact Sales'[Customer ID] ), 'Fact Sales'[Is Revenue Line] = 1 )

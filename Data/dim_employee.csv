@@ -1,0 +1,241 @@
+employee_id,branch_id,role,shift
+E00001,BR001,Kitchen,Evening
+E00002,BR001,Shift Lead,Morning
+E00003,BR001,Cashier,Evening
+E00004,BR001,Delivery Coordinator,Evening
+E00005,BR001,Kitchen,Night
+E00006,BR001,Cashier,Evening
+E00007,BR001,Delivery Coordinator,Morning
+E00008,BR001,Kitchen,Evening
+E00009,BR002,Shift Lead,Night
+E00010,BR002,Delivery Coordinator,Evening
+E00011,BR002,Shift Lead,Evening
+E00012,BR002,Cashier,Evening
+E00013,BR002,Cashier,Morning
+E00014,BR002,Shift Lead,Morning
+E00015,BR002,Cashier,Morning
+E00016,BR002,Cashier,Night
+E00017,BR003,Delivery Coordinator,Night
+E00018,BR003,Cashier,Evening
+E00019,BR003,Delivery Coordinator,Morning
+E00020,BR003,Kitchen,Morning
+E00021,BR003,Cashier,Evening
+E00022,BR003,Shift Lead,Evening
+E00023,BR003,Shift Lead,Morning
+E00024,BR003,Kitchen,Evening
+E00025,BR004,Cashier,Night
+E00026,BR004,Cashier,Evening
+E00027,BR004,Cashier,Evening
+E00028,BR004,Delivery Coordinator,Evening
+E00029,BR004,Kitchen,Morning
+E00030,BR004,Shift Lead,Evening
+E00031,BR004,Kitchen,Night
+E00032,BR004,Cashier,Morning
+E00033,BR005,Cashier,Night
+E00034,BR005,Shift Lead,Morning
+E00035,BR005,Delivery Coordinator,Evening
+E00036,BR005,Shift Lead,Night
+E00037,BR005,Kitchen,Evening
+E00038,BR005,Delivery Coordinator,Night
+E00039,BR005,Delivery Coordinator,Morning
+E00040,BR005,Delivery Coordinator,Evening
+E00041,BR006,Delivery Coordinator,Night
+E00042,BR006,Shift Lead,Morning
+E00043,BR006,Kitchen,Morning
+E00044,BR006,Kitchen,Evening
+E00045,BR006,Cashier,Morning
+E00046,BR006,Kitchen,Evening
+E00047,BR006,Cashier,Evening
+E00048,BR006,Cashier,Evening
+E00049,BR007,Shift Lead,Night
+E00050,BR007,Shift Lead,Morning
+E00051,BR007,Kitchen,Morning
+E00052,BR007,Kitchen,Morning
+E00053,BR007,Cashier,Morning
+E00054,BR007,Shift Lead,Night
+E00055,BR007,Delivery Coordinator,Night
+E00056,BR007,Cashier,Night
+E00057,BR008,Kitchen,Evening
+E00058,BR008,Cashier,Morning
+E00059,BR008,Kitchen,Morning
+E00060,BR008,Kitchen,Night
+E00061,BR008,Cashier,Morning
+E00062,BR008,Kitchen,Night
+E00063,BR008,Shift Lead,Night
+E00064,BR008,Cashier,Night
+E00065,BR009,Delivery Coordinator,Evening
+E00066,BR009,Kitchen,Morning
+E00067,BR009,Kitchen,Morning
+E00068,BR009,Delivery Coordinator,Night
+E00069,BR009,Cashier,Morning
+E00070,BR009,Delivery Coordinator,Morning
+E00071,BR009,Cashier,Evening
+E00072,BR009,Delivery Coordinator,Morning
+E00073,BR010,Cashier,Evening
+E00074,BR010,Kitchen,Evening
+E00075,BR010,Kitchen,Night
+E00076,BR010,Cashier,Evening
+E00077,BR010,Shift Lead,Evening
+E00078,BR010,Kitchen,Night
+E00079,BR010,Kitchen,Morning
+E00080,BR010,Kitchen,Evening
+E00081,BR011,Kitchen,Night
+E00082,BR011,Cashier,Morning
+E00083,BR011,Kitchen,Evening
+E00084,BR011,Kitchen,Morning
+E00085,BR011,Delivery Coordinator,Night
+E00086,BR011,Shift Lead,Morning
+E00087,BR011,Shift Lead,Night
+E00088,BR011,Cashier,Morning
+E00089,BR012,Cashier,Evening
+E00090,BR012,Delivery Coordinator,Night
+E00091,BR012,Shift Lead,Morning
+E00092,BR012,Delivery Coordinator,Night
+E00093,BR012,Delivery Coordinator,Night
+E00094,BR012,Kitchen,Morning
+E00095,BR012,Cashier,Morning
+E00096,BR012,Kitchen,Morning
+E00097,BR013,Cashier,Morning
+E00098,BR013,Shift Lead,Night
+E00099,BR013,Kitchen,Night
+E00100,BR013,Shift Lead,Morning
+E00101,BR013,Cashier,Night
+E00102,BR013,Kitchen,Morning
+E00103,BR013,Shift Lead,Night
+E00104,BR013,Shift Lead,Morning
+E00105,BR014,Shift Lead,Night
+E00106,BR014,Shift Lead,Night
+E00107,BR014,Kitchen,Morning
+E00108,BR014,Cashier,Morning
+E00109,BR014,Delivery Coordinator,Morning
+E00110,BR014,Shift Lead,Night
+E00111,BR014,Kitchen,Evening
+E00112,BR014,Shift Lead,Evening
+E00113,BR015,Cashier,Night
+E00114,BR015,Shift Lead,Morning
+E00115,BR015,Shift Lead,Night
+E00116,BR015,Cashier,Morning
+E00117,BR015,Shift Lead,Morning
+E00118,BR015,Shift Lead,Night
+E00119,BR015,Kitchen,Morning
+E00120,BR015,Cashier,Evening
+E00121,BR016,Kitchen,Evening
+E00122,BR016,Cashier,Morning
+E00123,BR016,Kitchen,Evening
+E00124,BR016,Kitchen,Night
+E00125,BR016,Delivery Coordinator,Evening
+E00126,BR016,Cashier,Evening
+E00127,BR016,Cashier,Evening
+E00128,BR016,Kitchen,Night
+E00129,BR017,Kitchen,Morning
+E00130,BR017,Delivery Coordinator,Morning
+E00131,BR017,Kitchen,Evening
+E00132,BR017,Delivery Coordinator,Night
+E00133,BR017,Shift Lead,Night
+E00134,BR017,Shift Lead,Morning
+E00135,BR017,Kitchen,Morning
+E00136,BR017,Shift Lead,Morning
+E00137,BR018,Cashier,Morning
+E00138,BR018,Shift Lead,Night
+E00139,BR018,Shift Lead,Night
+E00140,BR018,Delivery Coordinator,Night
+E00141,BR018,Delivery Coordinator,Morning
+E00142,BR018,Cashier,Evening
+E00143,BR018,Kitchen,Morning
+E00144,BR018,Delivery Coordinator,Evening
+E00145,BR019,Kitchen,Morning
+E00146,BR019,Shift Lead,Night
+E00147,BR019,Shift Lead,Morning
+E00148,BR019,Cashier,Night
+E00149,BR019,Shift Lead,Morning
+E00150,BR019,Shift Lead,Morning
+E00151,BR019,Cashier,Night
+E00152,BR019,Shift Lead,Evening
+E00153,BR020,Delivery Coordinator,Evening
+E00154,BR020,Kitchen,Evening
+E00155,BR020,Cashier,Night
+E00156,BR020,Delivery Coordinator,Night
+E00157,BR020,Delivery Coordinator,Evening
+E00158,BR020,Cashier,Evening
+E00159,BR020,Shift Lead,Morning
+E00160,BR020,Shift Lead,Night
+E00161,BR021,Cashier,Evening
+E00162,BR021,Cashier,Evening
+E00163,BR021,Cashier,Night
+E00164,BR021,Kitchen,Evening
+E00165,BR021,Shift Lead,Evening
+E00166,BR021,Delivery Coordinator,Evening
+E00167,BR021,Shift Lead,Evening
+E00168,BR021,Shift Lead,Evening
+E00169,BR022,Cashier,Night
+E00170,BR022,Delivery Coordinator,Morning
+E00171,BR022,Cashier,Evening
+E00172,BR022,Cashier,Evening
+E00173,BR022,Shift Lead,Evening
+E00174,BR022,Cashier,Evening
+E00175,BR022,Shift Lead,Night
+E00176,BR022,Shift Lead,Night
+E00177,BR023,Shift Lead,Night
+E00178,BR023,Shift Lead,Evening
+E00179,BR023,Delivery Coordinator,Evening
+E00180,BR023,Cashier,Morning
+E00181,BR023,Cashier,Morning
+E00182,BR023,Cashier,Evening
+E00183,BR023,Delivery Coordinator,Evening
+E00184,BR023,Shift Lead,Evening
+E00185,BR024,Kitchen,Night
+E00186,BR024,Shift Lead,Evening
+E00187,BR024,Cashier,Evening
+E00188,BR024,Kitchen,Evening
+E00189,BR024,Delivery Coordinator,Morning
+E00190,BR024,Kitchen,Evening
+E00191,BR024,Kitchen,Night
+E00192,BR024,Kitchen,Morning
+E00193,BR025,Cashier,Night
+E00194,BR025,Shift Lead,Evening
+E00195,BR025,Delivery Coordinator,Night
+E00196,BR025,Cashier,Night
+E00197,BR025,Kitchen,Evening
+E00198,BR025,Kitchen,Night
+E00199,BR025,Kitchen,Night
+E00200,BR025,Shift Lead,Night
+E00201,BR026,Kitchen,Night
+E00202,BR026,Shift Lead,Morning
+E00203,BR026,Delivery Coordinator,Night
+E00204,BR026,Delivery Coordinator,Evening
+E00205,BR026,Cashier,Morning
+E00206,BR026,Kitchen,Morning
+E00207,BR026,Cashier,Night
+E00208,BR026,Cashier,Evening
+E00209,BR027,Shift Lead,Morning
+E00210,BR027,Delivery Coordinator,Evening
+E00211,BR027,Delivery Coordinator,Night
+E00212,BR027,Shift Lead,Night
+E00213,BR027,Delivery Coordinator,Morning
+E00214,BR027,Delivery Coordinator,Morning
+E00215,BR027,Cashier,Morning
+E00216,BR027,Kitchen,Night
+E00217,BR028,Shift Lead,Morning
+E00218,BR028,Cashier,Evening
+E00219,BR028,Kitchen,Evening
+E00220,BR028,Delivery Coordinator,Morning
+E00221,BR028,Delivery Coordinator,Evening
+E00222,BR028,Cashier,Night
+E00223,BR028,Kitchen,Night
+E00224,BR028,Shift Lead,Night
+E00225,BR029,Cashier,Night
+E00226,BR029,Cashier,Night
+E00227,BR029,Kitchen,Morning
+E00228,BR029,Cashier,Evening
+E00229,BR029,Kitchen,Morning
+E00230,BR029,Cashier,Night
+E00231,BR029,Delivery Coordinator,Evening
+E00232,BR029,Delivery Coordinator,Evening
+E00233,BR030,Shift Lead,Evening
+E00234,BR030,Shift Lead,Evening
+E00235,BR030,Shift Lead,Night
+E00236,BR030,Cashier,Morning
+E00237,BR030,Kitchen,Morning
+E00238,BR030,Cashier,Morning
+E00239,BR030,Shift Lead,Night
+E00240,BR030,Shift Lead,Morning

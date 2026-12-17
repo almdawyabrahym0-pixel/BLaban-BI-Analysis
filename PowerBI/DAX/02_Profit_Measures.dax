@@ -1,0 +1,44 @@
+/* ============================================================================
+   02 Profit Measures
+   B.Laban Business Intelligence & Data Analytics — DAX measure library
+   Prepared by DA.HEMA
+
+   Conventions used across every measure:
+   * Revenue means completed orders only: 'Fact Sales'[Is Revenue Line] = 1.
+   * Every division uses DIVIDE() so a zero denominator returns blank, not an error.
+   * Time intelligence assumes 'Dim Date'[Date] is marked as the date table and is
+     continuous from 2025-01-01 to 2025-12-31.
+   * No measure references a column that does not exist in the model.
+   ========================================================================== */
+
+// Net Sales minus cost of goods sold on completed orders.
+// Unit: EGP. COGS is quantity x Dim Product[Unit Cost] and is validated line by line.
+// Table: 'Fact Sales'  |  Format string: #,##0
+MEASURE Gross Profit =
+    CALCULATE( SUM( 'Fact Sales'[Gross Profit] ), 'Fact Sales'[Is Revenue Line] = 1 )
+
+// Gross Profit as a share of Net Sales.
+// Unit: %. Blank when Net Sales is zero; never returns an error.
+// Table: 'Fact Sales'  |  Format string: 0.00%
+MEASURE Gross Margin % =
+    DIVIDE( [Gross Profit], [Net Sales] )
+
+// Cost of goods sold on completed orders.
+// Unit: EGP. Uses the dimension unit cost, which does not change during the year.
+// Table: 'Fact Sales'  |  Format string: #,##0
+MEASURE COGS =
+    CALCULATE( SUM( 'Fact Sales'[COGS] ), 'Fact Sales'[Is Revenue Line] = 1 )
+
+// Month-on-month change in Gross Profit.
+// Unit: %. Blank in January.
+// Table: 'Fact Sales'  |  Format string: 0.00%
+MEASURE Profit Growth % =
+    VAR Current = [Gross Profit]
+    VAR Previous = CALCULATE( [Gross Profit], DATEADD( 'Dim Date'[Date], -1, MONTH ) )
+    RETURN DIVIDE( Current - Previous, Previous )
+
+// How far the current selection's margin sits from the company margin, in points.
+// Unit: pp. Positive means the selection is more profitable than the company average.
+// Table: 'Fact Sales'  |  Format string: 0.00
+MEASURE Margin Points vs Company =
+    ( [Gross Margin %] - CALCULATE( [Gross Margin %], ALL( 'Dim Product' ), ALL( 'Dim Branch' ) ) ) * 100

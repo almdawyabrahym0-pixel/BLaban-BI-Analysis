@@ -1,0 +1,9 @@
+promotion_id,promotion_name,promotion_type,start_date,end_date,discount_rate,duration_days,is_always_on,discount_pct
+PR001,Ramadan Value Box,Bundle,2025-03-01,2025-03-31,0.12,31,0,12.0
+PR002,Weekend Treat,Weekend,2025-01-01,2025-12-31,0.08,365,1,8.0
+PR003,Summer Mango,Seasonal,2025-06-01,2025-08-31,0.1,92,0,10.0
+PR004,New Customer Offer,Acquisition,2025-01-01,2025-12-31,0.15,365,1,15.0
+PR005,App Exclusive,Digital,2025-01-01,2025-12-31,0.12,365,1,12.0
+PR006,Family Bundle,Bundle,2025-09-01,2025-12-31,0.1,122,0,10.0
+PR007,Late Night Offer,Time-based,2025-01-01,2025-12-31,0.07,365,1,7.0
+PR008,Student Deal,Segment,2025-09-01,2025-12-31,0.1,122,0,10.0

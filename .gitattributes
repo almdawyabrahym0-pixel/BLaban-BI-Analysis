@@ -1,0 +1,7 @@
+# The deliverable for this project is the Power BI project, the SQL scripts and
+# the static dashboard. The PBIP definition files and the dashboard payload are
+# machine-written JSON, so they are kept out of the language statistics; the DAX
+# measure library and the SQL scripts stay in them so the repo shows what it is
+# written in.
+*.json linguist-detectable=false
+*.pbip linguist-detectable=false

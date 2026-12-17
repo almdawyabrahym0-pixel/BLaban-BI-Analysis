@@ -1,0 +1,5 @@
+payment_id,payment_method,payment_group
+PM001,Cash,Cash
+PM002,Card,Digital
+PM003,Wallet,Digital
+PM004,Online,Digital
