@@ -213,8 +213,7 @@ The full walkthrough, including the data step and the SQL Server load, is in
 - [`Docs/RUNBOOK.md`](Docs/RUNBOOK.md) - setup, data, pipeline, SQL load and dashboard rebuild.
 - [`Docs/ARCHITECTURE.svg`](Docs/ARCHITECTURE.svg) - the pipeline diagram used above.
 
-Run `python scripts/check_repo.py` to re-check the data and the documentation contract; the same script is
-ready as a GitHub Actions job in `scripts/ci/checks.yml`.
+Run `python scripts/check_repo.py` to re-check the data and the documentation contract in one command.
 
 <p align="center">
   <a href="https://github.com/almdawyabrahym0-pixel/BLaban-BI-Analysis"><img src="https://img.shields.io/badge/Repository-071B33?style=for-the-badge&logo=github&logoColor=white" alt="Repository" /></a>
