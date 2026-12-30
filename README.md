@@ -206,11 +206,7 @@ The full walkthrough, including the data step and the SQL Server load, is in
 - [`Docs/DATA_QUALITY_CHECKS.md`](Docs/DATA_QUALITY_CHECKS.md) - every check run against the files, with its result.
 - [`Docs/RUNBOOK.md`](Docs/RUNBOOK.md) - setup, data, pipeline, SQL load and dashboard rebuild.
 
-<p align="center">
-  <a href="https://github.com/almdawyabrahym0-pixel/BLaban-BI-Analysis"><img src="https://img.shields.io/badge/Repository-071B33?style=for-the-badge&logo=github&logoColor=white" alt="Repository" /></a>
-  <a href="https://almdawyabrahym0-pixel.github.io/BLaban-BI-Analysis/"><img src="https://img.shields.io/badge/Live_dashboard-29B6E6?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live dashboard" /></a>
-  <a href="https://almdawyabrahym0-pixel.github.io/Portfolio/"><img src="https://img.shields.io/badge/Portfolio-071B33?style=for-the-badge&logo=googlechrome&logoColor=29B6E6" alt="Portfolio" /></a>
-</p>
+
 
 - [`Docs/DATA_SOURCE.md`](Docs/DATA_SOURCE.md) - where the data comes from, its period, size and licence.
 - [`Docs/DATA_QUALITY_CHECKS.md`](Docs/DATA_QUALITY_CHECKS.md) - every check run against the files, with its result.
@@ -219,3 +215,9 @@ The full walkthrough, including the data step and the SQL Server load, is in
 
 Run `python scripts/check_repo.py` to re-check the data and the documentation contract; the same script is
 ready as a GitHub Actions job in `scripts/ci/checks.yml`.
+
+<p align="center">
+  <a href="https://github.com/almdawyabrahym0-pixel/BLaban-BI-Analysis"><img src="https://img.shields.io/badge/Repository-071B33?style=for-the-badge&logo=github&logoColor=white" alt="Repository" /></a>
+  <a href="https://almdawyabrahym0-pixel.github.io/BLaban-BI-Analysis/"><img src="https://img.shields.io/badge/Live_dashboard-29B6E6?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live dashboard" /></a>
+  <a href="https://almdawyabrahym0-pixel.github.io/Portfolio/"><img src="https://img.shields.io/badge/Portfolio-071B33?style=for-the-badge&logo=googlechrome&logoColor=29B6E6" alt="Portfolio" /></a>
+</p>
