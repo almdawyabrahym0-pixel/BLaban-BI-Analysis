@@ -15,26 +15,26 @@
 // Unit: EGP. COGS is quantity x Dim Product[Unit Cost] and is validated line by line.
 // Table: 'Fact Sales'  |  Format string: #,##0
 MEASURE Gross Profit =
-    CALCULATE( SUM( 'Fact Sales'[Gross Profit] ), 'Fact Sales'[Is Revenue Line] = 1 )
+    CALCULATE( SUM( 'Fact Sales'[Gross Profit (Line)] ), 'Fact Sales'[Is Revenue Line] = 1 )
 
 // Gross Profit as a share of Net Sales.
 // Unit: %. Blank when Net Sales is zero; never returns an error.
 // Table: 'Fact Sales'  |  Format string: 0.00%
 MEASURE Gross Margin % =
-    DIVIDE( [Gross Profit], [Net Sales] )
+    DIVIDE( [Gross Profit (Line)], [Net Sales] )
 
 // Cost of goods sold on completed orders.
 // Unit: EGP. Uses the dimension unit cost, which does not change during the year.
 // Table: 'Fact Sales'  |  Format string: #,##0
 MEASURE COGS =
-    CALCULATE( SUM( 'Fact Sales'[COGS] ), 'Fact Sales'[Is Revenue Line] = 1 )
+    CALCULATE( SUM( 'Fact Sales'[COGS (Line)] ), 'Fact Sales'[Is Revenue Line] = 1 )
 
 // Month-on-month change in Gross Profit.
 // Unit: %. Blank in January.
 // Table: 'Fact Sales'  |  Format string: 0.00%
 MEASURE Profit Growth % =
-    VAR Current = [Gross Profit]
-    VAR Previous = CALCULATE( [Gross Profit], DATEADD( 'Dim Date'[Date], -1, MONTH ) )
+    VAR Current = [Gross Profit (Line)]
+    VAR Previous = CALCULATE( [Gross Profit (Line)], DATEADD( 'Dim Date'[Date], -1, MONTH ) )
     RETURN DIVIDE( Current - Previous, Previous )
 
 // How far the current selection's margin sits from the company margin, in points.

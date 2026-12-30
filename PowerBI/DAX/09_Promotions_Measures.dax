@@ -45,4 +45,4 @@ MEASURE Expected Uplift % =
 // Unit: EGP. Not attributable to a specific promotion: the sales fact records the amount, not the promotion ID.
 // Table: 'Fact Sales'  |  Format string: #,##0
 MEASURE Promotion Discount Cost =
-    CALCULATE( SUM( 'Fact Sales'[Discount Amount] ), 'Fact Sales'[Is Revenue Line] = 1, 'Fact Sales'[Discount Amount] > 0 )
+    CALCULATE( SUM( 'Fact Sales'[Discount Amount (Line)] ), 'Fact Sales'[Is Revenue Line] = 1, 'Fact Sales'[Discount Amount (Line)] > 0 )

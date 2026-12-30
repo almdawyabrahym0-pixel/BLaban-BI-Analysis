@@ -45,7 +45,7 @@ MEASURE Failed Deliveries =
 // Unit: minutes. Only meaningful on the delivery fact; Fact Sales holds 0 for walk-in and pickup.
 // Table: 'Fact Delivery'  |  Format string: #,##0.0
 MEASURE Average Delivery Time =
-    AVERAGE( 'Fact Delivery'[Total Delivery Min] )
+    AVERAGE( 'Fact Delivery'[Total Delivery Time Min] )
 
 // Mean kitchen minutes before handover.
 // Unit: minutes. Delivery fact only.

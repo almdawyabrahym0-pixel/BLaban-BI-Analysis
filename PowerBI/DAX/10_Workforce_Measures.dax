@@ -45,7 +45,7 @@ MEASURE Stockout Rate (Ops) =
 // Unit: complaints. Integer count per employee-day.
 // Table: 'Fact Branch Operations'  |  Format string: #,##0
 MEASURE Complaints =
-    SUM( 'Fact Branch Operations'[Complaints] )
+    SUM( 'Fact Branch Operations'[Complaints (Line)] )
 
 // Complaint intensity, normalised for volume.
 // Unit: per 100 orders. Uses the operations order count as the denominator.

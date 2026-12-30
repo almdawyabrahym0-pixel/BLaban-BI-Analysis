@@ -15,7 +15,7 @@
 // Unit: EGP. 992,428 EGP, 9.55% of the value on all lines. Shown once on the executive page as a quality note.
 // Table: 'Fact Sales'  |  Format string: #,##0
 MEASURE Excluded Revenue (Cancelled + Refunded) =
-    SUM( 'Fact Sales'[Net Sales] ) - [Net Sales]
+    SUM( 'Fact Sales'[Net Sales (Line)] ) - [Net Sales (Line)]
 
 // Number of documented source-data warnings handled by an explicit rule.
 // Unit: warnings. Constant measure for the documentation footer; see DATA_QUALITY_REPORT.md.
