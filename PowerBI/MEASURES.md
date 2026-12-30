@@ -1,5 +1,9 @@
 # Measures documentation - 80 measures
 
+These 80 are the analytical measures, and every one of them is declared in `PowerBI/DAX/`. The semantic model
+holds 112 measures: the other 32 are the `Card ...` wrappers that format a KPI for a visual, and they are listed
+with their expressions in [`MEASURES_MODEL_ONLY.md`](MEASURES_MODEL_ONLY.md).
+
 Every measure below exists in the model exactly as written. Nothing was renamed or rewritten.
 
 ## Dim Product
