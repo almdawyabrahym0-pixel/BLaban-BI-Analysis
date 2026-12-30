@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="444" viewBox="0 0 1200 444" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" role="img" aria-label="B.Laban architecture: 15-sheet workbook, Python ETL with 109 checks, 14 CSV exports with hashes, SQL Server star schema, Power BI report, Streamlit and static page">
+<defs>
+<marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8A97AB"/></marker>
+<linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#29B6E6"/><stop offset="1" stop-color="#29B6E6" stop-opacity="0.55"/></linearGradient>
+</defs>
+<rect width="1200" height="444" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1200" height="6" fill="url(#bar)"/>
+<text x="22" y="46" font-size="21" font-weight="700" fill="#0F172A">B.Laban Business Intelligence</text>
+<text x="22" y="72" font-size="13.5" fill="#5A6779">A synthetic 15-sheet workbook turned into a tested star schema, a Power BI model and a live page</text>
+<rect x="22.0" y="104" width="172.7" height="150" rx="12" fill="#F6F8FC" stroke="#D5DEEA"/>
+<rect x="22.0" y="104" width="172.7" height="5" rx="2.5" fill="#29B6E6" opacity="0.9"/>
+<circle cx="46.0" cy="136" r="12" fill="#29B6E6" opacity="0.14"/>
+<text x="46.0" y="141" font-size="12.5" font-weight="700" fill="#29B6E6" text-anchor="middle">1</text>
+<text x="66.0" y="141" font-size="15" font-weight="700" fill="#0F172A">Source</text>
+<text x="37.0" y="174" font-size="12.5" fill="#4A5568">15-sheet workbook,</text>
+<text x="37.0" y="193" font-size="12.5" fill="#4A5568">synthetic dessert</text>
+<text x="37.0" y="212" font-size="12.1" fill="#4A5568">chain, full year 2025</text>
+<line x1="200.7" y1="179.0" x2="212.7" y2="179.0" stroke="#8A97AB" stroke-width="1.6" marker-end="url(#arw)"/>
+<rect x="218.7" y="104" width="172.7" height="150" rx="12" fill="#F6F8FC" stroke="#D5DEEA"/>
+<rect x="218.7" y="104" width="172.7" height="5" rx="2.5" fill="#29B6E6" opacity="0.9"/>
+<circle cx="242.7" cy="136" r="12" fill="#29B6E6" opacity="0.14"/>
+<text x="242.7" y="141" font-size="12.5" font-weight="700" fill="#29B6E6" text-anchor="middle">2</text>
+<text x="262.7" y="141" font-size="15" font-weight="700" fill="#0F172A">ETL</text>
+<text x="233.7" y="174" font-size="12.5" fill="#4A5568">5 Python modules:</text>
+<text x="233.7" y="193" font-size="12.5" fill="#4A5568">clean, 109 checks,</text>
+<text x="233.7" y="212" font-size="12.5" fill="#4A5568">profile, export</text>
+<line x1="397.3" y1="179.0" x2="409.3" y2="179.0" stroke="#8A97AB" stroke-width="1.6" marker-end="url(#arw)"/>
+<rect x="415.3" y="104" width="172.7" height="150" rx="12" fill="#F6F8FC" stroke="#D5DEEA"/>
+<rect x="415.3" y="104" width="172.7" height="5" rx="2.5" fill="#29B6E6" opacity="0.9"/>
+<circle cx="439.3" cy="136" r="12" fill="#29B6E6" opacity="0.14"/>
+<text x="439.3" y="141" font-size="12.5" font-weight="700" fill="#29B6E6" text-anchor="middle">3</text>
+<text x="459.3" y="141" font-size="15" font-weight="700" fill="#0F172A">Export</text>
+<text x="430.3" y="174" font-size="12.5" fill="#4A5568">14 model-ready CSVs,</text>
+<text x="430.3" y="193" font-size="12.1" fill="#4A5568">131,742 rows, SHA-256</text>
+<text x="430.3" y="212" font-size="12.5" fill="#4A5568">manifest per file</text>
+<line x1="594.0" y1="179.0" x2="606.0" y2="179.0" stroke="#8A97AB" stroke-width="1.6" marker-end="url(#arw)"/>
+<rect x="612.0" y="104" width="172.7" height="150" rx="12" fill="#F6F8FC" stroke="#D5DEEA"/>
+<rect x="612.0" y="104" width="172.7" height="5" rx="2.5" fill="#29B6E6" opacity="0.9"/>
+<circle cx="636.0" cy="136" r="12" fill="#29B6E6" opacity="0.14"/>
+<text x="636.0" y="141" font-size="12.5" font-weight="700" fill="#29B6E6" text-anchor="middle">4</text>
+<text x="656.0" y="141" font-size="15" font-weight="700" fill="#0F172A">Warehouse</text>
+<text x="627.0" y="174" font-size="12.5" fill="#4A5568">SQL Server: staging</text>
+<text x="627.0" y="193" font-size="12.5" fill="#4A5568">to dw, 11 views,</text>
+<text x="627.0" y="212" font-size="12.5" fill="#4A5568">row-level security</text>
+<line x1="790.7" y1="179.0" x2="802.7" y2="179.0" stroke="#8A97AB" stroke-width="1.6" marker-end="url(#arw)"/>
+<rect x="808.7" y="104" width="172.7" height="150" rx="12" fill="#F6F8FC" stroke="#D5DEEA"/>
+<rect x="808.7" y="104" width="172.7" height="5" rx="2.5" fill="#29B6E6" opacity="0.9"/>
+<circle cx="832.7" cy="136" r="12" fill="#29B6E6" opacity="0.14"/>
+<text x="832.7" y="141" font-size="12.5" font-weight="700" fill="#29B6E6" text-anchor="middle">5</text>
+<text x="852.7" y="141" font-size="15" font-weight="700" fill="#0F172A">Report</text>
+<text x="823.7" y="174" font-size="11.1" fill="#4A5568">Power BI PBIP: 6 pages,</text>
+<text x="823.7" y="193" font-size="12.5" fill="#4A5568">80 DAX measures,</text>
+<text x="823.7" y="212" font-size="12.5" fill="#4A5568">brand theme</text>
+<line x1="987.3" y1="179.0" x2="999.3" y2="179.0" stroke="#8A97AB" stroke-width="1.6" marker-end="url(#arw)"/>
+<rect x="1005.3" y="104" width="172.7" height="150" rx="12" fill="#F6F8FC" stroke="#D5DEEA"/>
+<rect x="1005.3" y="104" width="172.7" height="5" rx="2.5" fill="#29B6E6" opacity="0.9"/>
+<circle cx="1029.3" cy="136" r="12" fill="#29B6E6" opacity="0.14"/>
+<text x="1029.3" y="141" font-size="12.5" font-weight="700" fill="#29B6E6" text-anchor="middle">6</text>
+<text x="1049.3" y="141" font-size="15" font-weight="700" fill="#0F172A">Serve</text>
+<text x="1020.3" y="174" font-size="12.1" fill="#4A5568">Streamlit portal plus</text>
+<text x="1020.3" y="193" font-size="12.5" fill="#4A5568">one static page on</text>
+<text x="1020.3" y="212" font-size="12.5" fill="#4A5568">GitHub Pages</text>
+<rect x="22" y="288" width="1156" height="96" rx="12" fill="#FBFCFE" stroke="#C7D2E0" stroke-dasharray="5 4"/>
+<text x="40" y="314" font-size="13" font-weight="700" fill="#0F172A">Quality gate</text>
+<text x="40" y="336" font-size="12.5" fill="#4A5568">109 validation checks run inside the ETL; all 14 exported files carry a SHA-256 hash in `Data/_manifest.csv`, re-</text>
+<text x="40" y="353" font-size="12.5" fill="#4A5568">verified on 30 December 2026 with 14 of 14 matching; the Power BI report has its own QA report and the report was</text>
+<text x="40" y="370" font-size="12.5" fill="#4A5568">validated as files, not opened in Desktop.</text>
+<text x="22" y="428" font-size="11.5" fill="#7A8699">Built by Ibrahim Al-Maadawi (D.A. HEMA) · diagram checked 30 December 2026</text>
+</svg>

@@ -151,6 +151,42 @@ python Scripts/build_dashboard.py        # rebuild index.html from Data/
 
 The Streamlit app reads the same tables and never writes to them.
 
+## Architecture
+
+<p align="center">
+  <img src="Docs/ARCHITECTURE.svg" alt="B.Laban architecture: 15-sheet workbook, Python ETL with 109 checks, 14 CSV exports with hashes, SQL Server star schema, Power BI report, Streamlit and static page" width="100%" />
+</p>
+
+The workbook is cleaned once by the Python pipeline, exported as fourteen typed tables with a hash manifest, and then every consumer - SQL Server, Power BI, Streamlit and the static page - reads the same tables, so a number cannot drift between them.
+
+## Dashboard
+
+<p align="center">
+  <a href="https://almdawyabrahym0-pixel.github.io/BLaban-BI-Analysis/"><img src="Images/web_overview.png" alt="B.Laban executive overview, live page: net sales, gross margin, orders, AOV, monthly net sales" width="100%" /></a>
+</p>
+<p align="center">
+  <img src="Images/web_detail.png" alt="B.Laban executive overview, live page: net sales by category, region and channel, region scorecard" width="100%" />
+</p>
+<p align="center"><sub>Screenshots captured from the live page on 30 December 2026, 2400 px wide.</sub></p>
+
+## Running it from zero
+
+```bash
+pip install -r Python/requirements.txt
+python Python/run_pipeline.py
+python Scripts/build_dashboard.py --data Data
+cd App && streamlit run app.py
+```
+
+The full walkthrough, including the data step and the SQL Server load, is in
+[`Docs/RUNBOOK.md`](Docs/RUNBOOK.md).
+
+## Documentation
+
+- [`Docs/DATA_SOURCE.md`](Docs/DATA_SOURCE.md) - where the data comes from, its period, size and licence.
+- [`Docs/DATA_QUALITY_CHECKS.md`](Docs/DATA_QUALITY_CHECKS.md) - every check run against the files, with its result.
+- [`Docs/RUNBOOK.md`](Docs/RUNBOOK.md) - setup, data, pipeline, SQL load and dashboard rebuild.
+
 <p align="center">
   <a href="https://github.com/almdawyabrahym0-pixel/BLaban-BI-Analysis"><img src="https://img.shields.io/badge/Repository-071B33?style=for-the-badge&logo=github&logoColor=white" alt="Repository" /></a>
   <a href="https://almdawyabrahym0-pixel.github.io/BLaban-BI-Analysis/"><img src="https://img.shields.io/badge/Live_dashboard-29B6E6?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live dashboard" /></a>
