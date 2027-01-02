@@ -40,7 +40,7 @@ Nothing to download: the ETL generates the 14 tables from the workbook that ship
 ## 6. Run the pipeline
 
 ```bash
-python Python/run_pipeline.py            # ~40 s: inspect, clean, validate, profile, export
+python src/run_pipeline.py               # ~40 s: inspect, clean, validate, profile, export (pipeline not in this repository)
 python Scripts/build_dashboard.py --data Data   # rebuild index.html
 ```
 

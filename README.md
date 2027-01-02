@@ -160,7 +160,7 @@ Being explicit about this is part of the work, not a disclaimer bolted on.
 - **No seasonality.** The monthly line is flat by construction, as the generator drew it. Any month-over-month movement here is noise, and no holiday, Ramadan or summer effect is claimed.
 - **The promotions finding is about the dataset.** A flat 6.95% redemption at every discount depth is how this data was generated. It is not evidence that discounts do not work in real retail.
 - **Power BI was validated as files, not in Desktop.** Power BI Desktop and SQL Server were not available where this was built, so the PBIP was checked structurally and the SQL was reviewed but not executed against a server. Nothing here claims a successful server run.
-- **The SQL scripts and the `.dax` measure files are documented, not committed.** `Docs/SQL_DOCUMENTATION.md` and `Docs/KPI_CATALOG.md` describe 7 scripts and 80 measures in full; the files themselves are not in this repository.
+- **The SQL scripts, the `.dax` measure files and the ETL pipeline are documented, not committed.** `Docs/SQL_DOCUMENTATION.md` and `Docs/KPI_CATALOG.md` describe 7 scripts and 80 measures in full, and `Docs/ETL_DOCUMENTATION.md` describes the `src/` pipeline module by module; none of those files are in this repository. What is here: the 14 model-ready CSVs with their manifest, the PBIP, the Streamlit app and the documentation.
 - **On-time and within-SLA are different rules.** Neither is "the" delivery performance. Both are shown, with their denominators stated.
 - **`Fact_Sales` includes non-revenue lines.** Headline figures use `is_revenue_line == 1` only. The all-lines total (EGP 10,388,147) appears once, to size the exclusion, and never as revenue.
 

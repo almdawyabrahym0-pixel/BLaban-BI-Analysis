@@ -1,5 +1,8 @@
 # Troubleshooting
 
+**Not in this repository.** The pipeline modules under `src/` and the seven SQL Server scripts (`01_database.sql` … `07_rls.sql`) are described in this document but are not committed. What the repository does contain: the 14 model-ready CSVs with their manifest in `Data/`, the Power BI project in `PowerBI/`, the Streamlit app in `App/`, and this documentation.
+
+
 ### `FileNotFoundError: No .xlsx workbook found in data/raw`
 Put `BLaban_Analytics_Synthetic_Dataset.xlsx` in `data/raw/`. The pipeline falls back to the first
 `.xlsx` it finds there, so the name does not have to match exactly.

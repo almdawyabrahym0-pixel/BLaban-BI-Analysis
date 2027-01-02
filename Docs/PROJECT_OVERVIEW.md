@@ -22,7 +22,7 @@ The problems were numeric and are all documented: see `DATA_QUALITY_REPORT.md`.
 
 ## 3. The pipeline
 
-`python src/run_pipeline.py` runs five stages in ~39 seconds and writes evidence for each:
+The pipeline (`python src/run_pipeline.py`, not included in this repository) runs five stages in ~39 seconds and writes evidence for each:
 inspection report, cleaning log, 109 validation checks, a data profile, and 14 CSVs
 with SHA-256 hashes.
 

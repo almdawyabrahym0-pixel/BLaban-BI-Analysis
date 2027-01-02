@@ -1,6 +1,8 @@
 # Code review: model, DAX, RLS and ETL
 
-Checked on 30 December 2026 against the files in this repository, not against the README. Each row is
+Checked on 30 December 2026 against the project files, not against the README. Some of the files reviewed
+(`src/`, `sql/`, the `.dax` measure files) are not committed to this repository; the findings about them are kept
+as a record of the review. Each row is
 one finding with its evidence and the fix that was applied or is still needed.
 
 ## What was checked

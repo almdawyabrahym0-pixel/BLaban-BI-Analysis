@@ -18,11 +18,11 @@ The manifest is the contract: `Data/_manifest.csv` records the row count, column
 
 ## What is in this repository
 
-All 14 model-ready CSVs with their manifest, the Python ETL, 7 SQL scripts, the Power BI PBIP project with 80 DAX measures, the Streamlit app, the documentation package under `Docs/` and the static page.
+All 14 model-ready CSVs with their manifest, the Power BI PBIP project with 80 DAX measures, the Streamlit app under `App/`, the documentation package under `Docs/` and the static page. The Python ETL (`src/`) and the 7 SQL scripts are described in `Docs/` but are **not** in this repository.
 
 ## What is not in this repository
 
-The source workbook itself, which the ETL reads before exporting the 14 tables.
+The source workbook itself, which the ETL reads before exporting the 14 tables, and the ETL and SQL code (`src/`, `sql/`) that produced those tables.
 
 ## Known limits of the source
 

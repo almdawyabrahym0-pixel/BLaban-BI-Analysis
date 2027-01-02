@@ -1,6 +1,6 @@
 # Data Quality Report
 
-Produced by `src/validate_data.py`. **109 checks**, of which
+Produced by `src/validate_data.py` (the validation script is not included in this repository). **109 checks**, of which
 100 passed, 7 returned warnings,
 2 are recorded notes and **0 failed**.
 A warning is a real inconsistency in the source that the analysis handles by an explicit rule.

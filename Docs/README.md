@@ -12,12 +12,13 @@ Prepared by **Ibrahim Al-Maadawi** — **DA.HEMA**.
 | Stack | Python (pandas) · SQL Server · Power BI (PBIP) · Streamlit |
 | Deliverables | 14 clean tables · 7 SQL scripts · 7 report pages · 80 DAX measures · 34-slide deck · 11 documents |
 
+**Not in this repository.** The pipeline modules under `src/` and the seven SQL Server scripts (`01_database.sql` … `07_rls.sql`) are described in this document but are not committed. What the repository does contain: the 14 model-ready CSVs with their manifest in `Data/`, the Power BI project in `PowerBI/`, the Streamlit app in `App/`, and this documentation.
+
 ## Start here
 
 ```bash
 pip install -r requirements.txt
-python src/run_pipeline.py          # ~40 s: inspect, clean, validate, profile, export
-streamlit run streamlit/app.py      # the interactive app
+streamlit run App/app.py            # the interactive app (reads Data/*.csv)
 ```
 
 Open `power_bi/BLaban.pbip` in Power BI Desktop 2.159.1231.0 or later.
@@ -46,8 +47,8 @@ B.Laban's actual trading. This is stated in the deck, the app and every document
 data/raw          original workbook, never edited
 data/processed    14 model-ready CSVs + manifest with SHA-256 hashes
 data/quality_reports  inspection, cleaning log, 109 checks, profile, run log
-src/              5 pipeline modules + run_pipeline.py
-sql/              7 scripts: database → staging → dims → facts → views → indexes → RLS
+src/              NOT IN THIS REPOSITORY: 5 pipeline modules + run_pipeline.py (described in ETL_DOCUMENTATION.md)
+sql/              NOT IN THIS REPOSITORY: 7 scripts (described in SQL_DOCUMENTATION.md)
 power_bi/         BLaban.pbip, semantic model, report, 11 .dax files, theme
 streamlit/        app.py + assets
 presentation/     PPTX, PDF, charts, page renders

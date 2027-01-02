@@ -2,6 +2,8 @@
 
 Target: **SQL Server 2019 or later** (compatibility level 150+). Run the scripts in order.
 
+**Not in this repository.** The pipeline modules under `src/` and the seven SQL Server scripts (`01_database.sql` … `07_rls.sql`) are described in this document but are not committed. What the repository does contain: the 14 model-ready CSVs with their manifest in `Data/`, the Power BI project in `PowerBI/`, the Streamlit app in `App/`, and this documentation.
+
 | Script | Purpose |
 |---|---|
 | `01_database.sql` | Creates `BLabanAnalytics`, schemas `staging` and `dw`, and a logging procedure |

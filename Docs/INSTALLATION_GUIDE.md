@@ -58,6 +58,9 @@ Opens on `http://localhost:8501`. It reads the same CSVs, so run the pipeline fi
 
 ## 6. SQL Server (optional)
 
+The seven scripts (`01_database.sql` … `07_rls.sql`) are described in `SQL_DOCUMENTATION.md` but are not
+included in this repository, so this section is a description of the layer, not a runnable recipe.
+
 1. Open SQL Server Management Studio.
 2. Edit `@Root` in `02_staging.sql` to your `data\processed` folder.
 3. Run `01` → `07` in order.
@@ -68,8 +71,8 @@ Opens on `http://localhost:8501`. It reads the same CSVs, so run the pipeline fi
 ```
 BLABAN_DAHEMA_ANALYTICS/
 ├── data/{raw,processed,quality_reports}
-├── src/            inspect · clean · validate · profile · export · run_pipeline
-├── sql/            01 … 07
+├── src/            NOT IN THIS REPOSITORY (inspect · clean · validate · profile · export · run_pipeline)
+├── sql/            NOT IN THIS REPOSITORY (01 … 07)
 ├── power_bi/       BLaban.pbip · SemanticModel · Report · dax · themes · screenshots
 ├── streamlit/      app.py · assets · .streamlit/config.toml
 ├── presentation/   PPTX · PDF · charts · screenshots
